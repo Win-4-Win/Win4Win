@@ -2,6 +2,18 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-01 — Validación del paso 3 del sprint 03
+
+- El equipo confirma que se completó la validación de instalación limpia y repetible del sprint 03 en una VM de Oracle VirtualBox con Windows 11, 4 núcleos y 4 GB de RAM.
+- Se actualiza el [informe del sprint 03](sprints/sprint-03.md). Los logs y los detalles de las ejecuciones no se han añadido al repositorio.
+- Esta confirmación actualiza el estado descrito en la retrospectiva inicial del sprint, que reflejaba la falta de evidencia disponible en ese momento.
+
+## 2026-12-01 — Registro retrospectivo de los sprints 02 y 03
+
+- Se crean los informes de cierre de [sprint 02](sprints/sprint-02.md) y [sprint 03](sprints/sprint-03.md) a partir de los archivos de la web y del instalador, no solo de la planificación.
+- El repositorio acredita la web estática y el paquete `v0.1.1`; el README del paquete declara que el instalador no se ha ejecutado en Windows, por lo que la validación en VM queda pendiente de evidencia.
+- Se registran discrepancias documentales y de alcance detectadas durante la revisión, sin cambiar decisiones del proyecto.
+
 ## 2026-11-25 — Mejoras de accesibilidad en la web
 
 - Se retiran los enlaces ficticios de CV y redes de los perfiles hasta disponer de destinos reales.
