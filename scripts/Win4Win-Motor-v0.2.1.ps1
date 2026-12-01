@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
  win4win para Windows 10/11
- Uso: .\Win4Win-Motor-v0.2.0.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio]
+ Uso: .\Win4Win-Motor-v0.2.1.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio]
  IMPORTANTE: ejecutar en la sesion del usuario final (no SYSTEM).
  Los EXE externos solo se ejecutan si tienen firma Authenticode valida.
 #>
@@ -311,13 +311,10 @@ try {
  $wingetDisponible = Test-Winget
  $script:PasosCompletados++
  foreach ($p in $Programas) { Ejecutar-Paso "Instalar $($p.Nombre)" { Invocar-Winget $p.Nombre $p.Id $p.Patron } }
- # DNIe primero, luego AutoFirma
- Ejecutar-Paso 'Instalar DNIe' { Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent' }
- # El middleware DNIe puede no registrarse con ese nombre; avisar y no declarar exito sin prueba.
- if (-not $VerificarDescargas -and -not (Test-Instalado 'DNIe|DNI electr|Tarjetas DNI')) { Write-Warning 'DNIe no confirmado. Revisar log, firma, codigo de salida y Panel de control > Programas.' }
  Ejecutar-Paso 'Instalar AutoFirma' { Invocar-Winget 'AutoFirma' 'SpanishGovernment.Autofirma' 'AutoFirma' }
  Ejecutar-Paso 'Instalar aTube Catcher' { Instalar-Exe 'aTube Catcher' $UrlATube 'aTube' '/S' }
  if ($VerificarDescargas) {
+  Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent'
   Instalar-ChromeMsi
   $xpi = Join-Path $script:LogDir 'video-downloadhelper.xpi'
   try {
@@ -350,6 +347,9 @@ try {
   Ejecutar-Paso 'Configurar Brave' { Configurar-Chromium 'HKLM:\SOFTWARE\Policies\BraveSoftware\Brave' 'Brave' $null }
   Ejecutar-Paso 'Configurar Firefox' { Configurar-Firefox }
   Ejecutar-Paso 'Restaurar configuración' { Restaurar-Configuracion }
+ Ejecutar-Paso 'Instalar DNIe' { Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent' }
+ # El middleware DNIe puede no registrarse con ese nombre; avisar y no declarar exito sin prueba.
+ if (-not $VerificarDescargas -and -not (Test-Instalado 'DNIe|DNI electr|Tarjetas DNI')) { Write-Warning 'DNIe no confirmado. Revisar log, firma, codigo de salida y Panel de control > Programas.' }
   Publicar-Progreso 'Guardando los registros'
  }
 } catch { Registrar 'Ejecucion general' 'FALLO' "$_" }
