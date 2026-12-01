@@ -6,6 +6,11 @@ Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
 - Se documentan los cambios de las versiones v0.2.0, v0.1.1 y v0.1.0 en [SCRIPT-CHANGELOG.md](SCRIPT-CHANGELOG.md).
 - Se documentan el catálogo, el flujo, la interfaz y los pasos de uso de la revisión actual, contrastados con los scripts y el ZIP local. [SCRIPT.md](SCRIPT.md)
+## 2026-11-25 — Mejoras de accesibilidad en la web
+
+- Se retiran los enlaces ficticios de CV y redes de los perfiles hasta disponer de destinos reales.
+- Se mejora el contraste de textos secundarios y acciones de las tarjetas; el fondo de la página queda inerte mientras se muestra el diálogo.
+- El nombre accesible del menú móvil cambia entre «Abrir menú» y «Cerrar menú» para coincidir con `aria-expanded`.
 
 ## 2026-11-25 — Guía web compartida para agentes
 
