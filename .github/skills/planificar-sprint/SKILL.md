@@ -5,7 +5,7 @@ description: "Use when se planifica un sprint, se crean épicas, historias de us
 
 # Planificación Agile
 
-Contexto: equipo de 3 personas, sprints sin duración fijada todavía, 3 fases (instalar → automatizar → elegir en la web). Consulta AGENTS.md y docs/DECISIONES.md.
+Contexto: equipo de 3 personas, sprints orientativos de dos semanas y capacidad de 3 h por persona y semana; fecha de lanzamiento sin confirmar. Las 3 fases son instalar → automatizar → elegir en la web. Consulta [AGENTS.md](../../../AGENTS.md) y [docs/DECISIONES.md](../../../docs/DECISIONES.md).
 
 ## Pasos
 1. Pregunta al usuario objetivo, duración y capacidad del sprint si no están definidos.

@@ -1,58 +1,22 @@
 # Win4Win
 
-Win4Win es un proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW) para facilitar la puesta a punto de equipos con Windows 11. La idea es ofrecer una web desde la que se descarguen scripts predefinidos y versionados para instalar y configurar programas; la web no generará scripts al vuelo.
+Proyecto final de DAW para facilitar la puesta a punto de equipos con Windows 11. La web sirve paquetes y scripts preparados y versionados; no los genera al vuelo.
 
-> **Estado actual:** el proyecto está en fase de diseño y planificación. El repositorio contiene documentación de alcance, un prototipo de scripts descrito en `docs/SCRIPTS.md` y una primera versión de la web estática en `src/`.
+> **Estado:** el sitio estático (`index.html`, `styles.css`, `app.js`) y el paquete `v0.1.1` están en el repositorio. El equipo confirma que completó la validación del paso 3 del sprint 03 en una VM Oracle VirtualBox con Windows 11, 4 núcleos y 4 GB de RAM. No se han adjuntado logs ni resultados detallados; el README incluido en el ZIP aún conserva la afirmación anterior de que no se había ejecutado en Windows. No consta aquí un despliegue público.
 
-## Alcance previsto
+## Uso local
 
-La primera versión está planteada como una web estática con HTML, CSS y JavaScript vanilla, y un descargable `.ps1` con lanzador `.bat` que instala el catálogo sobre un Windows 11 ya instalado. El catálogo y los scripts se servirían como archivos estáticos versionados en Git, sin backend ni base de datos en esta versión.
+Abre [`index.html`](index.html) en un navegador. Los archivos de la web están en la raíz; el instalador y el paquete de distribución están en [`scripts/`](scripts/README.md). Revisa las instrucciones y limitaciones antes de ejecutar scripts, que pueden requerir permisos de administrador.
 
-La hoja de ruta contempla:
+La visión del producto se organiza en tres fases: instalar software y configuración básica, automatizar la puesta a punto y permitir elegir programas y ajustes desde la web. Los drivers y Windows Update quedan fuera del alcance de los scripts. La hoja de ruta está en [`docs/VERSIONES.md`](docs/VERSIONES.md).
 
-1. Instalar el catálogo y aplicar configuración básica.
-2. Automatizar la puesta a punto, incluyendo actualizaciones de programas, opciones de arranque, limpieza y optimización de disco.
-3. Permitir elegir desde la web los programas y ajustes que se quieren incluir.
+## Documentación vigente
 
-La instalación desatendida de Windows 11 se plantea para una fase posterior. Los drivers y Windows Update quedan fuera del alcance de los scripts: los gestiona Windows. El orden y el contenido de las versiones son propuestas sujetas a la planificación de los sprints; consulta [`docs/VERSIONES.md`](docs/VERSIONES.md).
-
-## Desarrollo y seguridad
-
-- Equipo de tres personas, con trabajo por sprints.
-- El nombre del proyecto es **Win4Win** y la organización de GitHub es **Win-4-Win**.
-- Se trabajará con ramas y Pull Requests; no se debe integrar directamente en `main`.
-- La automatización prevista usa `winget`. Los scripts que se incorporen deben ser idempotentes, registrar logs, no contener secretos y descargar software de fuentes oficiales.
-- No se incluyen activadores ni cracks. El catálogo debe respetar las licencias de cada programa.
-
-Los scripts de instalación pueden ejecutar acciones con privilegios de administrador. No ejecutes scripts del proyecto en equipos que no controles; revisa su contenido antes de utilizarlos.
-
-## Web
-
-La web estática se encuentra en [`src/`](src/). Para visualizarla, abre `src/index.html` en un navegador.
-
-| Archivo | Función |
-|---------|---------|
-| `src/index.html` | Página principal con todas las secciones. |
-| `src/styles.css` | Estilos retro de terminal (fondo oscuro, texto verde, efecto CRT). |
-| `src/app.js` | Modales de perfil, acordeón FAQ y menú responsive. |
-
-**Secciones de la web:**
-- **Hero:** presentación del proyecto y enlace a la descarga.
-- **Script:** última versión con instrucciones de uso, programas incluidos y enlaces de descarga a `scripts/`.
-- **Quiénes somos:** descripción del proyecto DAW y tarjetas del equipo (Edu, Raúl, José) con modales de perfil.
-- **Preguntas frecuentes:** 10 preguntas sobre el script y el proyecto.
-
-## Documentación
-
-- [`docs/DECISIONES.md`](docs/DECISIONES.md): decisiones abiertas y cerradas del diseño.
-- [`docs/HISTORICO.md`](docs/HISTORICO.md): registro cronológico de cambios y decisiones.
-- [`docs/CATALOGO.md`](docs/CATALOGO.md): programas previstos y estado de verificación.
-- [`docs/SCRIPTS.md`](docs/SCRIPTS.md): descripción y estado del prototipo documentado.
-- [`docs/VERSIONADO-SCRIPTS.md`](docs/VERSIONADO-SCRIPTS.md): características y evolución de las versiones del instalador.
-- [`docs/VERSIONES.md`](docs/VERSIONES.md): versionado y hoja de ruta.
-- [`docs/GIT.md`](docs/GIT.md): flujo de trabajo con Git (ramas, commits y Pull Requests).
-- [`docs/NOMBRES.md`](docs/NOMBRES.md): nombre elegido y propuestas consideradas.
-
-## Estado de entrega
-
-El proyecto no tiene todavía una versión publicada ni una web desplegada. La web estática en `src/` se puede visualizar localmente abriendo `src/index.html`. No hay pruebas automatizadas disponibles en este checkout.
+- [`AGENTS.md`](AGENTS.md): reglas breves para colaborar y mantener el proyecto.
+- [`docs/DECISIONES.md`](docs/DECISIONES.md): decisiones abiertas y cerradas.
+- [`docs/CATALOGO.md`](docs/CATALOGO.md): catálogo previsto y diferencias con el instalador actual.
+- [`docs/SCRIPTS.md`](docs/SCRIPTS.md): estado, distribución y limitaciones del instalador.
+- [`docs/VERSIONES.md`](docs/VERSIONES.md): resumen de entregas y hoja de ruta.
+- [`docs/HISTORICO.md`](docs/HISTORICO.md): bitácora cronológica, conservada íntegra.
+- Informes: [sprint 02](docs/sprints/sprint-02.md) y [sprint 03](docs/sprints/sprint-03.md).
+- [`docs/archivo/README.md`](docs/archivo/README.md): borradores y detalle histórico retirado de la consulta habitual.
