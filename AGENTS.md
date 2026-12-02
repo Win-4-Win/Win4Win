@@ -20,9 +20,10 @@ Reglas esenciales para agentes y colaboradores. Proyecto final de DAW: **Win4Win
 - `docs/archivo/HISTORICO.md` es append-only (histórico completo): añadir arriba una entrada fechada `AAAA-MM-DD` al cerrar un hito, decisión o cambio relevante; no reescribir ni borrar entradas anteriores.
 - `docs/archivo/HISTORICO-RESUMEN.md` es el resumen visual rápido; actualizar desde el histórico completo.
 - `docs/archivo/DECISIONES.md` contiene el estado vigente de todas las decisiones (cerradas, abiertas, propuestas).
-- `docs/archivo/` contiene material histórico: histórico completo, resumen, decisiones, y el versionado detallado de scripts para referencia.
-- Mantener el catálogo en `docs/CATALOGO.md` y el estado del instalador en `docs/SCRIPTS.md`.
-- `docs/VERSIONES.md` contiene entregas y hoja de ruta. Cada sprint tiene un informe breve en `docs/sprints/sprint-[N].md` que sigue la estructura: cabecera (estado, periodo, responsables, horas), objetivo, historias (estado + resultado + evidencia), validación/cierre y referencias. Usar `docs/sprints/PLANTILLA_SPRINT.md` para nuevos sprints.
+- `docs/archivo/SCRIPT-HOJA-RUTA.md` contiene la hoja de ruta propuesta, versión actual, histórico de versiones y normas de versionado SemVer.
+- `docs/archivo/` contiene material histórico y referencia.
+- Mantener el catálogo en `docs/CATALOGO.md` y el estado del instalador en `docs/SCRIPT.md` (guía actual) y `docs/SCRIPT-CHANGELOG.md` (historial de cambios).
+- Cada sprint tiene un informe breve en `docs/sprints/sprint-[N].md` que sigue la estructura: cabecera (estado, periodo, responsables, horas), objetivo, historias (estado + resultado + evidencia), validación/cierre y referencias. Usar `docs/sprints/PLANTILLA_SPRINT.md` para nuevos sprints.
 - Documentación y comunicación del proyecto en español. No introducir dependencias sin documentar la decisión.
 
 ## Colaboración, seguridad y licencias

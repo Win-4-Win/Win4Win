@@ -8,7 +8,7 @@ Proyecto final de DAW para facilitar la puesta a punto de equipos con Windows 11
 
 Abre [`index.html`](index.html) en un navegador. Los archivos de la web están en la raíz; el instalador y el paquete de distribución están en [`scripts/`](scripts/README.md). Revisa las instrucciones y limitaciones antes de ejecutar scripts, que pueden requerir permisos de administrador.
 
-La visión del producto se organiza en tres fases: instalar software y configuración básica, automatizar la puesta a punto y permitir elegir programas y ajustes desde la web. Los drivers y Windows Update quedan fuera del alcance de los scripts. La hoja de ruta está en [`docs/VERSIONES.md`](docs/VERSIONES.md).
+La visión del producto se organiza en tres fases: instalar software y configuración básica, automatizar la puesta a punto y permitir elegir programas y ajustes desde la web. Los drivers y Windows Update quedan fuera del alcance de los scripts. La hoja de ruta está en [`docs/archivo/SCRIPT-HOJA-RUTA.md`](docs/archivo/SCRIPT-HOJA-RUTA.md).
 
 ## Documentación vigente
 
@@ -16,7 +16,7 @@ La visión del producto se organiza en tres fases: instalar software y configura
 - [`docs/DECISIONES.md`](docs/DECISIONES.md): decisiones abiertas y cerradas.
 - [`docs/CATALOGO.md`](docs/CATALOGO.md): catálogo previsto y diferencias con el instalador actual.
 - [`docs/SCRIPTS.md`](docs/SCRIPTS.md): estado, distribución y limitaciones del instalador.
-- [`docs/VERSIONES.md`](docs/VERSIONES.md): resumen de entregas y hoja de ruta.
+- [`docs/archivo/SCRIPT-HOJA-RUTA.md`](docs/archivo/SCRIPT-HOJA-RUTA.md): resumen de entregas y hoja de ruta.
 - [`docs/HISTORICO.md`](docs/HISTORICO.md): bitácora cronológica, conservada íntegra.
 - Informes: [sprint 02](docs/sprints/sprint-02.md) y [sprint 03](docs/sprints/sprint-03.md).
 - [`docs/archivo/README.md`](docs/archivo/README.md): borradores y detalle histórico retirado de la consulta habitual.
