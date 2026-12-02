@@ -10,12 +10,21 @@ aplicaciones que faltan siguen instalándose y el DNIe se ejecuta al final.
 Para probarla en una VM de Windows 11, abre el
 [lanzador de desarrollo](../scripts-dev/Win4Win-v0.3.0.bat). El motor usa
 `winget upgrade` para los programas del catálogo detectados como instalados
-y recoge el resultado de cada actualización en el CSV. Las actualizaciones
+y recoge el resultado en `instalacion.log`. Cada ejecución de v0.3.0 guarda ese registro general y `errores.txt`. Las actualizaciones
 reales quedan pendientes de validar en la VM.
 
 La gestión del arranque está prevista para la **v0.3.1**. La limpieza y
 la optimización de disco quedan para la **v0.3.2**. El flujo y las
 instrucciones de descarga de abajo corresponden al ZIP v0.2.1.
+
+En la copia de desarrollo, un error 1603 del DNIe deja los eventos de
+Windows Installer encontrados en `errores.txt`, dentro de los registros.
+Para ver el asistente del DNIe por separado, abre PowerShell en
+`scripts-dev` y ejecuta:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.3.0.ps1" -SoloDNIe
+```
 
 ## Requisitos
 

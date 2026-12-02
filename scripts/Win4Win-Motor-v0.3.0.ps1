@@ -1,12 +1,12 @@
 ﻿#requires -Version 5.1
 <#
  win4win para Windows 10/11
- Uso: .\Win4Win-Motor-v0.3.0.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio]
+ Uso: .\Win4Win-Motor-v0.3.0.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio] [-SoloDNIe]
  IMPORTANTE: ejecutar en la sesion del usuario final (no SYSTEM).
  Los EXE externos solo se ejecutan si tienen firma Authenticode valida.
 #>
 [CmdletBinding()]
-param([switch]$Silencioso, [switch]$LimpiarEscritorio, [switch]$StartLimpio, [string]$RunDir, [switch]$VerificarDescargas)
+param([switch]$Silencioso, [switch]$LimpiarEscritorio, [switch]$StartLimpio, [string]$RunDir, [switch]$VerificarDescargas, [switch]$SoloDNIe)
 $ErrorActionPreference = 'Stop'
 $PaginaInicio = 'https://www.google.com/'
 $ExtensionChrome = 'ddkjiahejlhfcafbddmgiahcphecmpfh'
@@ -29,13 +29,18 @@ $script:Inicio = Get-Date
 $script:LogDir = if ($RunDir) { $RunDir } else { Join-Path (Join-Path $env:LOCALAPPDATA 'win4win\Registros') ([guid]::NewGuid().ToString('N')) }
 New-Item -ItemType Directory -Path $script:LogDir -Force | Out-Null
 $script:LogDir = (Resolve-Path -LiteralPath $script:LogDir).ProviderPath
-$script:Log = Join-Path $script:LogDir ('instalacion_{0:yyyyMMdd_HHmmss}.log' -f (Get-Date))
+$script:Log = Join-Path $script:LogDir 'instalacion.log'
+$script:ErrorLog = Join-Path $script:LogDir 'errores.txt'
+New-Item -ItemType File -Path $script:ErrorLog -Force | Out-Null
 $script:TranscriptActivo = $false
 try { Start-Transcript -Path $script:Log -ErrorAction Stop | Out-Null; $script:TranscriptActivo = $true } catch { Write-Warning "No se pudo iniciar transcript: $_" }
 function Registrar([string]$Nombre,[string]$Estado,[string]$Detalle='') {
  $script:Resultados.Add([pscustomobject]@{Programa=$Nombre;Estado=$Estado;Detalle=$Detalle})
-  $script:Resultados[$script:Resultados.Count - 1] | Export-Csv -LiteralPath (Join-Path $script:LogDir "estado.csv") -Append -NoTypeInformation -Encoding UTF8
- Write-Host ('[{0}] {1} {2}' -f $Estado,$Nombre,$Detalle)
+ $linea = '[{0}] {1} {2}' -f $Estado,$Nombre,$Detalle
+ Write-Host $linea
+ if ($Estado -eq 'FALLO') {
+  Add-Content -LiteralPath $script:ErrorLog -Value $linea -Encoding UTF8
+ }
 }
 function Es-Admin {
  $principal = [Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -144,8 +149,24 @@ function Descargar-Seguro([uri]$Url,[string]$Nombre,[string]$Tipo = '.exe') {
   return $null
  }
 }
+function Guardar-DiagnosticoDNIe([datetime]$Inicio) {
+ $ruta = $script:ErrorLog
+ try {
+  $eventos = @(Get-WinEvent -FilterHashtable @{
+   LogName = 'Application'; ProviderName = 'MsiInstaller'; StartTime = $Inicio
+  } -ErrorAction Stop | Where-Object { $_.Message -match 'DNIe|DNI electr|Tarjetas DNI' })
+  if ($eventos.Count -gt 0) {
+   $eventos | Select-Object TimeCreated, Id, Message | Format-List | Out-File -LiteralPath $ruta -Append -Encoding UTF8
+  } else {
+   Add-Content -LiteralPath $ruta -Value 'Windows Installer no registró eventos que identifiquen al DNIe durante este intento.' -Encoding UTF8
+  }
+ } catch {
+  Add-Content -LiteralPath $ruta -Value "No se encontraron o no se pudieron consultar eventos de Windows Installer: $_" -Encoding UTF8
+ }
+}
+
 function Instalar-Exe([string]$Nombre,[string]$Url,[string]$Patron,[string]$Argumentos) {
- if (-not $VerificarDescargas -and (Test-Instalado $Patron)) { Registrar $Nombre 'OMITIDO' 'Ya instalado'; return }
+ if (-not $VerificarDescargas -and -not $SoloDNIe -and (Test-Instalado $Patron)) { Registrar $Nombre 'OMITIDO' 'Ya instalado'; return }
  $ruta = Descargar-Seguro $Url $Nombre
  if (-not $ruta) { return }
  if ($VerificarDescargas) {
@@ -154,12 +175,18 @@ function Instalar-Exe([string]$Nombre,[string]$Url,[string]$Patron,[string]$Argu
   return
  }
  try {
-  $proc = Start-Process -FilePath $ruta -ArgumentList $Argumentos -Wait -PassThru
+  $inicioInstalador = Get-Date
+  $opciones = @{ FilePath = $ruta; Wait = $true; PassThru = $true }
+  if ($Argumentos) { $opciones.ArgumentList = $Argumentos }
+  $proc = Start-Process @opciones
   try { $codigo = $proc.ExitCode } finally { $proc.Dispose() }
   if ($codigo -in @(3010,1641)) { $script:ReinicioPendiente = $true }
   if ($codigo -in @(0,3010,1641) -and (Test-Instalado $Patron)) { Registrar $Nombre 'OK' "Instalado (codigo $codigo)" }
   elseif ($codigo -in @(0,3010,1641)) { Registrar $Nombre 'AVISO' "Instalador finalizo ($codigo), pero no aparece en el registro; comprobar manualmente" }
-  else { Registrar $Nombre 'FALLO' "Codigo $codigo" }
+  elseif ($Nombre -eq 'DNIe' -and $codigo -eq 1603) {
+   Guardar-DiagnosticoDNIe $inicioInstalador
+   Registrar $Nombre 'FALLO' 'Código 1603. Consulta errores.txt. Puedes abrir el asistente con -SoloDNIe.'
+  } else { Registrar $Nombre 'FALLO' "Codigo $codigo" }
  } catch { Registrar $Nombre 'FALLO' "$_" }
  finally { Remove-Item -LiteralPath $ruta -Force -ErrorAction SilentlyContinue }
 }
@@ -314,67 +341,72 @@ try {
   $argsElevados = @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"' + $PSCommandPath + '"'))
   if ($LimpiarEscritorio) { $argsElevados += '-LimpiarEscritorio' }
   if ($StartLimpio) { $argsElevados += '-StartLimpio' }
+  if ($SoloDNIe) { $argsElevados += '-SoloDNIe' }
   if ($RunDir) { $argsElevados += @('-RunDir', ('"' + $script:LogDir + '"')) }
   Start-Process (Join-Path $PSHOME 'powershell.exe') -Verb RunAs -ArgumentList $argsElevados -ErrorAction Stop
   exit 0
  }
  if ([Security.Principal.WindowsIdentity]::GetCurrent().IsSystem) { throw 'No ejecutar como SYSTEM: la configuracion de navegadores/escritorio se aplicaria al perfil incorrecto.' }
- Publicar-Progreso 'Preparando la instalación'
- $wingetDisponible = Test-Winget
- $script:PasosCompletados++
- foreach ($p in $Programas) { Ejecutar-Paso "Instalar o actualizar $($p.Nombre)" { Invocar-Winget $p.Nombre $p.Id $p.Patron } }
- Ejecutar-Paso 'Instalar o actualizar AutoFirma' { Invocar-Winget 'AutoFirma' 'SpanishGovernment.Autofirma' 'AutoFirma' }
- Ejecutar-Paso 'Instalar aTube Catcher' { Instalar-Exe 'aTube Catcher' $UrlATube 'aTube' '/S' }
- if ($VerificarDescargas) {
-  Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent'
-  Instalar-ChromeMsi
-  $xpi = Join-Path $script:LogDir 'video-downloadhelper.xpi'
-  try {
-   $ProgressPreference = 'SilentlyContinue'
-   Invoke-WebRequest -Uri $ExtensionFirefox -UseBasicParsing -OutFile $xpi -TimeoutSec 60
-   Add-Type -AssemblyName System.IO.Compression.FileSystem
-   $archivo = [IO.Compression.ZipFile]::OpenRead($xpi)
-   try { if (-not $archivo.GetEntry('manifest.json')) { throw 'XPI sin manifiesto' } }
-   finally { $archivo.Dispose() }
-   Registrar 'Extensión Firefox' 'OK' 'XPI descargado y legible'
-  } catch { Registrar 'Extensión Firefox' 'FALLO' "$_" }
-  finally { Remove-Item -LiteralPath $xpi -Force -ErrorAction SilentlyContinue }
-  $crx = Join-Path $script:LogDir 'ublock-origin-lite.crx'
-  try {
-   $consulta = [uri]::EscapeDataString("id=$ExtensionChrome&uc")
-   $url = "https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0.0.0&acceptformat=crx3&x=$consulta"
-   Invoke-WebRequest -Uri $url -UseBasicParsing -OutFile $crx -TimeoutSec 60
-   $archivo = [IO.File]::OpenRead($crx)
-   try {
-    $cabecera = New-Object byte[] 4
-    if ($archivo.Read($cabecera, 0, 4) -ne 4 -or [Text.Encoding]::ASCII.GetString($cabecera) -ne 'Cr24') {
-     throw 'La respuesta de Chrome Web Store no es un CRX.'
-    }
-   } finally { $archivo.Dispose() }
-   Registrar 'Extensión Chrome' 'OK' 'CRX descargado y legible'
-  } catch { Registrar 'Extensión Chrome' 'FALLO' "$_" }
-  finally { Remove-Item -LiteralPath $crx -Force -ErrorAction SilentlyContinue }
+ if ($SoloDNIe -and $VerificarDescargas) { throw 'Usa -SoloDNIe o -VerificarDescargas en ejecuciones separadas.' }
+ if ($SoloDNIe -and $Silencioso) { throw '-SoloDNIe abre un asistente y requiere una sesión interactiva.' }
+ if ($SoloDNIe) {
+  Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' ''
  } else {
-  Ejecutar-Paso 'Configurar Chrome' { Configurar-Chromium 'HKLM:\SOFTWARE\Policies\Google\Chrome' 'Chrome' $ExtensionChrome }
-  Ejecutar-Paso 'Configurar Brave' { Configurar-Chromium 'HKLM:\SOFTWARE\Policies\BraveSoftware\Brave' 'Brave' $null }
-  Ejecutar-Paso 'Configurar Firefox' { Configurar-Firefox }
-  Ejecutar-Paso 'Restaurar configuración' { Restaurar-Configuracion }
- Ejecutar-Paso 'Instalar DNIe' { Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent' }
- # El middleware DNIe puede no registrarse con ese nombre; avisar y no declarar exito sin prueba.
- if (-not $VerificarDescargas -and -not (Test-Instalado 'DNIe|DNI electr|Tarjetas DNI')) { Write-Warning 'DNIe no confirmado. Revisar log, firma, codigo de salida y Panel de control > Programas.' }
-  Publicar-Progreso 'Guardando los registros'
+  Publicar-Progreso 'Preparando la instalación'
+  $wingetDisponible = Test-Winget
+  $script:PasosCompletados++
+  foreach ($p in $Programas) { Ejecutar-Paso "Instalando «$($p.Nombre)»" { Invocar-Winget $p.Nombre $p.Id $p.Patron } }
+  Ejecutar-Paso 'Instalando «AutoFirma»' { Invocar-Winget 'AutoFirma' 'SpanishGovernment.Autofirma' 'AutoFirma' }
+  Ejecutar-Paso 'Instalando «aTube Catcher»' { Instalar-Exe 'aTube Catcher' $UrlATube 'aTube' '/S' }
+  if ($VerificarDescargas) {
+   Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent'
+   Instalar-ChromeMsi
+   $xpi = Join-Path $script:LogDir 'video-downloadhelper.xpi'
+   try {
+    $ProgressPreference = 'SilentlyContinue'
+    Invoke-WebRequest -Uri $ExtensionFirefox -UseBasicParsing -OutFile $xpi -TimeoutSec 60
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archivo = [IO.Compression.ZipFile]::OpenRead($xpi)
+    try { if (-not $archivo.GetEntry('manifest.json')) { throw 'XPI sin manifiesto' } }
+    finally { $archivo.Dispose() }
+    Registrar 'Extensión Firefox' 'OK' 'XPI descargado y legible'
+   } catch { Registrar 'Extensión Firefox' 'FALLO' "$_" }
+   finally { Remove-Item -LiteralPath $xpi -Force -ErrorAction SilentlyContinue }
+   $crx = Join-Path $script:LogDir 'ublock-origin-lite.crx'
+   try {
+    $consulta = [uri]::EscapeDataString("id=$ExtensionChrome&uc")
+    $url = "https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0.0.0&acceptformat=crx3&x=$consulta"
+    Invoke-WebRequest -Uri $url -UseBasicParsing -OutFile $crx -TimeoutSec 60
+    $archivo = [IO.File]::OpenRead($crx)
+    try {
+     $cabecera = New-Object byte[] 4
+     if ($archivo.Read($cabecera, 0, 4) -ne 4 -or [Text.Encoding]::ASCII.GetString($cabecera) -ne 'Cr24') {
+      throw 'La respuesta de Chrome Web Store no es un CRX.'
+     }
+    } finally { $archivo.Dispose() }
+    Registrar 'Extensión Chrome' 'OK' 'CRX descargado y legible'
+   } catch { Registrar 'Extensión Chrome' 'FALLO' "$_" }
+   finally { Remove-Item -LiteralPath $crx -Force -ErrorAction SilentlyContinue }
+  } else {
+   Ejecutar-Paso 'Configurar Chrome' { Configurar-Chromium 'HKLM:\SOFTWARE\Policies\Google\Chrome' 'Chrome' $ExtensionChrome }
+   Ejecutar-Paso 'Configurar Brave' { Configurar-Chromium 'HKLM:\SOFTWARE\Policies\BraveSoftware\Brave' 'Brave' $null }
+   Ejecutar-Paso 'Configurar Firefox' { Configurar-Firefox }
+   Ejecutar-Paso 'Restaurar configuración' { Restaurar-Configuracion }
+  Ejecutar-Paso 'Instalando «DNIe»' { Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent' }
+  # El middleware DNIe puede no registrarse con ese nombre; avisar y no declarar exito sin prueba.
+  if (-not $VerificarDescargas -and -not (Test-Instalado 'DNIe|DNI electr|Tarjetas DNI')) { Write-Warning 'DNIe no confirmado. Revisar log, firma, codigo de salida y Panel de control > Programas.' }
+   Publicar-Progreso 'Guardando los registros'
+  }
  }
 } catch { Registrar 'Ejecucion general' 'FALLO' "$_" }
 finally {
  $segundos = [int]((Get-Date)-$script:Inicio).TotalSeconds
- $csv = Join-Path $script:LogDir ('resumen_{0:yyyyMMdd_HHmmss}.csv' -f $script:Inicio)
- $script:Resultados | Export-Csv -Path $csv -NoTypeInformation -Encoding UTF8
  Write-Host "`n========== RESUMEN =========="
  $script:Resultados | Format-Table -AutoSize | Out-Host
  Write-Host "Tiempo total: $segundos segundos"
  Write-Host "Reinicio pendiente: $script:ReinicioPendiente"
  Write-Host "Log: $script:Log"
- Write-Host "CSV: $csv"
+ Write-Host "Errores: $script:ErrorLog"
  Write-Host 'Reabre los navegadores para aplicar las politicas. El script NO se autoelimina.'
  if ($script:TranscriptActivo) { Stop-Transcript | Out-Null }
  if (-not $Silencioso -and -not $VerificarDescargas -and [Environment]::UserInteractive) { Read-Host 'Pulsa Intro para salir' | Out-Null }

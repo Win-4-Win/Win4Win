@@ -2,6 +2,10 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-02 — Diagnóstico del DNIe en desarrollo
+
+- El motor de desarrollo guarda el diagnóstico de Windows Installer si el DNIe devuelve 1603. La opción `-SoloDNIe` abre el asistente del DNIe por separado. [Guía del instalador](SCRIPT.md)
+
 ## 2026-12-02 — Reparto de las entregas de la fase 2
 
 - Se registra la decisión 20. La v0.3.0 incorpora actualizaciones del catálogo mediante WinGet, la v0.3.1 se centra en el arranque y la v0.3.2 en la limpieza y optimización del disco. [Hoja de ruta](VERSIONES.md)

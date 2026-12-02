@@ -13,13 +13,13 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
         $launch = '-NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $PSCommandPath
         Start-Process -FilePath $powershell -Verb RunAs -ArgumentList $launch
     } catch {
-        [void][Windows.Forms.MessageBox]::Show('Se necesitan permisos de administrador para instalar.', 'Win4Win v0.3.0 (desarrollo)')
+        [void][Windows.Forms.MessageBox]::Show('Se necesitan permisos de administrador para instalar.', 'Win4Win v0.3.0')
     }
     return
 }
 
 $form = New-Object Windows.Forms.Form
-$form.Text = 'Win4Win v0.3.0 (desarrollo)'
+$form.Text = 'Win4Win v0.3.0'
 $form.ClientSize = New-Object Drawing.Size(540, 288)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedDialog'
@@ -46,7 +46,7 @@ function New-Button($caption, $left, $width) {
     return $control
 }
 
-$title = New-Label 'Win4Win v0.3.0 (desarrollo)' 20 56 30
+$title = New-Label 'Win4Win v0.3.0' 20 56 30
 $status = New-Label 'Listo para instalar y actualizar las aplicaciones.' 89 44 12
 $tarea = New-Label '' 133 28 11
 $tarea.Width = 400
@@ -75,7 +75,7 @@ $start.Add_Click({
         $script:run = Join-Path $root ('{0:yyyyMMdd_HHmmss}_{1}' -f (Get-Date), [guid]::NewGuid().ToString('N'))
         New-Item -Path $script:run -ItemType Directory -Force | Out-Null
         $argsWorker = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}" -Silencioso -RunDir "{1}"' -f $worker, $script:run
-        $script:process = Start-Process -FilePath $powershell -ArgumentList $argsWorker -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $script:run 'salida.txt') -RedirectStandardError (Join-Path $script:run 'errores.txt')
+        $script:process = Start-Process -FilePath $powershell -ArgumentList $argsWorker -WindowStyle Hidden -PassThru
         $start.Enabled = $false
         $bar.Value = 0
         $porcentaje.Text = '0 %'
@@ -85,7 +85,7 @@ $start.Add_Click({
     } catch {
         $status.Text = 'No se pudo iniciar. Consulta los registros.'
         if ($script:run -and (Test-Path -LiteralPath $script:run)) {
-            $_ | Out-String | Set-Content -LiteralPath (Join-Path $script:run 'inicio-error.txt') -Encoding UTF8
+            $_ | Out-String | Set-Content -LiteralPath (Join-Path $script:run 'errores.txt') -Encoding UTF8
         }
     }
 })
@@ -108,6 +108,9 @@ $timer.Add_Tick({
     if (-not $script:process.HasExited) { return }
     $timer.Stop()
     $code = $script:process.ExitCode
+    foreach ($archivo in @($rutaProgreso, "$rutaProgreso.tmp")) {
+        Remove-Item -LiteralPath $archivo -ErrorAction SilentlyContinue
+    }
     $script:process.Dispose()
     $script:process = $null
     if ($code -in @(0, 2, 3, 4)) {
@@ -131,7 +134,7 @@ $open.Add_Click({
         New-Item -Path $folder -ItemType Directory -Force | Out-Null
         Start-Process -FilePath (Join-Path $env:WINDIR 'explorer.exe') -ArgumentList ('"{0}"' -f $folder)
     } catch {
-        [void][Windows.Forms.MessageBox]::Show('No se pudo abrir la carpeta de registros.', 'Win4Win v0.3.0 (desarrollo)')
+        [void][Windows.Forms.MessageBox]::Show('No se pudo abrir la carpeta de registros.', 'Win4Win v0.3.0')
     }
 })
 
