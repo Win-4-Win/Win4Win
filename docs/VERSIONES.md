@@ -7,7 +7,7 @@ Se usa **Versionado Semántico** (`MAYOR.MENOR.PARCHE`) con `0.x` mientras el pr
 - `1.0.0`: primera versión estable y desplegada (fases 1 y 2 completas y probadas).
 - Etiquetas Git: `v0.1.0`, `v0.2.0`… (una release por versión).
 
-El instalador v0.2.0 está en desarrollo. Su alcance y validación pendiente se detallan en [VERSIONADO-SCRIPTS.md](VERSIONADO-SCRIPTS.md#v020).
+La versión actual del instalador es la **v0.2.1**. Su único cambio funcional es ejecutar el DNIe al final, después de las demás aplicaciones y ajustes. Consulta la [guía del instalador](SCRIPT.md) y el [historial de cambios](SCRIPT-CHANGELOG.md).
 
 ## Hoja de ruta propuesta
 

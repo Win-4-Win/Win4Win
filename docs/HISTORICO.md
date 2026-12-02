@@ -2,6 +2,10 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-02 — Documentación de Win4Win v0.2.1
+
+- Se actualizan la [guía](SCRIPT.md), el [historial de cambios](SCRIPT-CHANGELOG.md) y el [versionado](VERSIONES.md) para reflejar que el DNIe se ejecuta al final, después de las demás aplicaciones y ajustes.
+
 ## 2026-11-27 — Documentación del instalador
 
 - Se documentan los cambios de las versiones v0.2.0, v0.1.1 y v0.1.0 en [SCRIPT-CHANGELOG.md](SCRIPT-CHANGELOG.md).

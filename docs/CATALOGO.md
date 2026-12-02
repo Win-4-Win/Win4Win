@@ -1,6 +1,6 @@
 # Catálogo de programas (fase inicial)
 
-IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma se instala por nombre y aTube Catcher por instalador `.exe` descargado. El DNIe queda fuera de la v1. Ver [SCRIPTS.md](SCRIPTS.md).
+IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma se instala por nombre y aTube Catcher por instalador `.exe` descargado. La guía del instalador actual recoge el orden de ejecución de la v0.2.1, con el DNIe al final. Ver [SCRIPT.md](SCRIPT.md).
 
 | Categoría | Programa | ID winget (a verificar) | Configuración / extras |
 |-----------|----------|-------------------------|------------------------|
@@ -17,8 +17,8 @@ IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma s
 | Ofimática | LibreOffice | `TheDocumentFoundation.LibreOffice` (a verificar) | Sustituye a Office (decisión 12). |
 | Administración ES | AutoFirma | Sin verificar (descarga oficial) | Requiere Java/certificados. |
 
-## Fuera de la v1
-- **Controladores DNIe:** excluidos de la primera versión porque requieren un `.exe` descargado previamente. Se reincorporarán cuando haya descarga automática desde la fuente oficial con comprobación de hash.
+## Alcance previsto inicialmente para la v1
+- **Controladores DNIe:** se planteó excluirlos de la primera versión porque requerían un `.exe` descargado previamente. El instalador actual los descarga de la fuente oficial y verifica la firma Authenticode antes de ejecutarlos.
 
 ## Futuro
 - Valorar alternativas gratuitas de código abierto (p. ej. LibreOffice en lugar de Office, 7-Zip en lugar de WinRAR). Pendiente de decidir.

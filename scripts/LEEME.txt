@@ -1,4 +1,4 @@
-﻿win4win
+﻿Win4Win v0.2.1
 Windows 10 y 11 de 64 bits
 
 1. Extrae el ZIP completo en una carpeta.
@@ -13,7 +13,7 @@ Cada ejecución incluye un informe CSV y un registro de PowerShell.
 Desde la interfaz se guardan también la salida y los errores del motor.
 
 Para comprobar las descargas desde CMD, sin instalar aplicaciones:
-    win4win_consola.bat -VerificarDescargas
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.2.1.ps1" -VerificarDescargas
 
 Se necesita acceso a Internet y una versión reciente de App Installer
 (WinGet). La comprobación prueba los paquetes WinGet, el MSI de respaldo

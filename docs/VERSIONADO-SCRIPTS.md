@@ -1,3 +1,9 @@
+## v0.2.1
+
+El DNIe pasa al último paso de la instalación, después de las demás aplicaciones y ajustes. Si Windows pide confirmar el editor del controlador, el aviso se presenta al final.
+
+Consulta la [guía del instalador](SCRIPT.md) y el [historial de cambios](SCRIPT-CHANGELOG.md#v021--2026-12-01).
+
 ## v0.2.0
 
 - **Estado:** implementación en desarrollo, pendiente de validación integral.

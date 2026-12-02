@@ -1,6 +1,6 @@
 # Instalador de Win4Win
 
-**Versión actual: v0.2.0.** Instala aplicaciones sobre un Windows existente y aplica una configuración básica a los navegadores y, si se aporta una copia, al entorno del usuario. El catálogo de esta versión es fijo. [Historial de cambios](SCRIPT-CHANGELOG.md)
+**Versión actual: v0.2.1.** Instala aplicaciones sobre un Windows existente y aplica una configuración básica a los navegadores y, si se aporta una copia, al entorno del usuario. El catálogo de esta versión es fijo. [Historial de cambios](SCRIPT-CHANGELOG.md)
 
 ## Requisitos
 
@@ -20,17 +20,18 @@
 | 6 | WinRAR | WinGet |
 | 7 | Adobe Acrobat Reader de 64 bits | WinGet |
 | 8 | PDFgear | WinGet |
-| 9 | DNIe (componente para usar el DNI electrónico) | Descarga directa |
-| 10 | AutoFirma | WinGet |
-| 11 | aTube Catcher | Descarga directa |
+| 9 | AutoFirma | WinGet |
+| 10 | aTube Catcher | Descarga directa |
+| 11 | DNIe (componente para usar el DNI electrónico) | Descarga directa, después de los ajustes |
 
 ## Flujo de instalación
 
-1. **Preparación.** [Win4Win.bat](../scripts/Win4Win.bat) abre la [interfaz](../scripts/Win4Win-GUI-v0.2.0.ps1), que solicita permisos de administrador si hacen falta. Al pulsar **Iniciar instalación**, crea una carpeta de registros y ejecuta el [motor](../scripts/Win4Win-Motor-v0.2.0.ps1) en segundo plano con `-Silencioso`. El motor comprueba la disponibilidad de WinGet.
-2. **Instalación.** El motor revisa el registro de Windows para saltarse los programas que detecta como ya instalados. Instala los que faltan en el orden de la tabla y comprueba la firma digital Authenticode de los EXE y MSI descargados directamente antes de ejecutarlos.
+1. **Preparación.** [Win4Win.bat](../scripts/win4win.bat) abre la [interfaz](../scripts/Win4Win-GUI-v0.2.1.ps1), que solicita permisos de administrador si hacen falta. Al pulsar **Iniciar instalación**, crea una carpeta de registros y ejecuta el [motor](../scripts/Win4Win-Motor-v0.2.1.ps1) en segundo plano con `-Silencioso`. El motor comprueba la disponibilidad de WinGet.
+2. **Instalación.** El motor revisa el registro de Windows para saltarse los programas que detecta como ya instalados. Instala los que faltan de los puestos 1 a 10 de la tabla y comprueba la firma digital Authenticode de los EXE y MSI descargados directamente antes de ejecutarlos.
 3. **Configuración de navegadores.** Establece Google como página de inicio y de apertura en Chrome, Brave y Firefox. Configura la instalación de uBlock Origin Lite en Chrome y Video DownloadHelper en Firefox mediante políticas del navegador.
 4. **Restauración opcional.** Si existe `copia_config` junto al motor, hace un respaldo del escritorio antes de copiar los elementos que faltan. También puede copiar accesos de la barra de tareas. Los anclajes dependen de Windows y los archivos de registro y de Inicio de la copia requieren revisión manual.
-5. **Resultado.** Guarda el registro de PowerShell, un CSV con los resultados a medida que se ejecutan los pasos y un CSV de resumen final. Desde la GUI también quedan `salida.txt` y `errores.txt`. Las carpetas de cada ejecución se guardan en `%LOCALAPPDATA%\win4win\Registros`.
+5. **DNIe.** Es el último paso, después de las demás aplicaciones y ajustes. Si Windows pide confirmar el editor del controlador, la instalación espera la respuesta antes de guardar el resultado final.
+6. **Resultado.** Guarda el registro de PowerShell, un CSV con los resultados a medida que se ejecutan los pasos y un CSV de resumen final. Desde la GUI también quedan `salida.txt` y `errores.txt`. Las carpetas de cada ejecución se guardan en `%LOCALAPPDATA%\win4win\Registros`.
 
 ## Interfaz gráfica
 
@@ -51,5 +52,5 @@ La ventana muestra el estado general, la tarea activa y una barra con el porcent
 Desde la carpeta extraída, ejecuta este comando para probar las descargas de los paquetes WinGet, los instaladores directos, el MSI de respaldo de Chrome y las dos extensiones, sin ejecutar instaladores ni aplicar la configuración.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.2.0.ps1" -VerificarDescargas
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.2.1.ps1" -VerificarDescargas
 ```
