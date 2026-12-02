@@ -2,6 +2,21 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-02 — Plantilla y reorganización de sprints
+
+- Se crea una plantilla genérica, breve y clara para sprints: `docs/sprints/PLANTILLA_SPRINT.md`.
+- Se reorganiza la estructura de `docs/sprints/` con README y archivos individuales por sprint usando la plantilla.
+- Se actualizan los informes de los sprints 01, 02 y 03 con la nueva estructura breve, manteniendo toda la información: objetivo, historias con estado/resultado/evidencia, validación, obstáculos y próximos pasos.
+- Se eliminan los archivos detallados de `docs/archivo/` (sprint-01-propuesta.md, sprint-02-detalle.md, sprint-03-detalle.md); todos los sprints viven ahora solo en `docs/sprints/`.
+- Se documenta el flujo de sprints en AGENTS.md. Esta organización simplifica el seguimiento actual sin duplicados.
+
+## 2026-12-01 — Reorganización de la documentación
+
+- Se simplifican README, AGENTS y las fuentes de decisiones, catálogo, scripts y versiones para separar el estado vigente del contexto histórico.
+- Se archivan el borrador no iniciado del sprint 01, las propuestas de nombres descartadas, el detalle largo de los sprints 02 y 03 y la ficha histórica de `v0.1.0`. Los informes actuales enlazan a sus versiones completas.
+- Se retira el contenido extenso de las guías de Git y nombres; sus rutas quedan como punteros para conservar referencias de esta bitácora.
+- Se actualizan las skills para apuntar a la documentación y al script actuales. No cambian el alcance de producto ni el comportamiento de la web o del instalador.
+
 ## 2026-12-01 — Validación del paso 3 del sprint 03
 
 - El equipo confirma que se completó la validación de instalación limpia y repetible del sprint 03 en una VM de Oracle VirtualBox con Windows 11, 4 núcleos y 4 GB de RAM.

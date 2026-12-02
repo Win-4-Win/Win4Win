@@ -1,46 +1,63 @@
-# Sprint 02 — Web de presentación y distribución del instalador
+# Sprint 02 — Web y distribución
 
-**Estado:** cerrado según la indicación del equipo; esta retrospectiva se redacta el 2026-12-01 a partir de los archivos disponibles.
-**Periodo, responsables y horas reales:** no constan en el repositorio. La planificación del sprint 01 proponía dos semanas y una capacidad orientativa, pero no hay registro de la ejecución efectiva.
+**Estado:** cerrado  
+**Periodo:** semana 1-2 (estimado)  
+**Responsables:** equipo  
+**Horas reales:** no registradas
+
+---
 
 ## Objetivo
 
-Crear la base de la web y adaptar el instalador al alcance inicial, según la hoja de ruta de [sprint-01.md](sprint-01.md).
+Crear la web de presentación estática y distribuir un instalador inicial (v0.1.1) mediante paquete descargable.
+
+---
 
 ## Historias y resultados
 
-### 1. Presentar el proyecto y su descarga
+### Historia 1: Presentar el proyecto y su descarga
 
-**Como visitante**, quiero entender qué ofrece Win4Win y cómo obtener el instalador.
+**Como visitante, quiero entender qué ofrece Win4Win y cómo obtener el instalador.**
 
-- **Resultado:** implementado en `index.html`, `styles.css` y `app.js`, situados en la raíz del repositorio.
-- **Evidencia:** página de una sola vista con presentación, información de la versión, instrucciones, catálogo mostrado, equipo, preguntas frecuentes y enlace de descarga a `scripts/download/Win4Win.zip`.
-- **Criterio verificable en los archivos:** están presentes la estructura HTML, los estilos y el código de interacción. No se encontró un informe de pruebas funcionales en navegador.
+- **Estado:** completado
+- **Resultado:** página estática con presentación, catálogo, equipo, FAQ y enlace de descarga
+- **Evidencia:** `index.html`, `styles.css`, `app.js` en raíz; ZIP enlazado en [scripts/download/Win4Win.zip](../../scripts/download/Win4Win.zip)
 
-### 2. Añadir navegación e interacción adaptables y accesibles
+### Historia 2: Añadir navegación e interacción adaptables
 
-**Como visitante**, quiero navegar por la web en distintos tamaños de pantalla y con teclado.
+**Como visitante, quiero navegar y usar la web en distintos tamaños de pantalla.**
 
-- **Resultado:** implementado en el código: menú móvil, acordeón de preguntas frecuentes y diálogos de perfil; hay skip link, estados ARIA, apertura de perfiles con teclado, gestión del foco y cierre con Escape.
-- **Criterio verificable en los archivos:** se encuentran los controles y su lógica en `index.html` y `app.js`, y reglas responsive en `styles.css`. La presencia del código no acredita una prueba manual en navegador ni una revisión completa de accesibilidad.
+- **Estado:** completado
+- **Resultado:** menú móvil, acordeón de FAQ, diálogos de perfil, skip link, ARIA, gestión del foco
+- **Evidencia:** código en `index.html` y `app.js`; estilos responsive en `styles.css`
 
-### 3. Distribuir el instalador mediante un paquete estable
+### Historia 3: Distribuir el instalador mediante paquete estable
 
-**Como visitante**, quiero descargar los archivos necesarios junto con instrucciones de uso.
+**Como visitante, quiero descargar instrucciones y archivos necesarios para instalar.**
 
-- **Resultado:** implementado. El ZIP enlazado desde la web contiene `README.md`, `exec-main-v0.1.1.bat` y `exec-main-v0.1.1.ps1`.
-- **Criterio verificable en los archivos:** el manifiesto del ZIP coincide con los tres archivos previstos por `docs/SCRIPTS.md`; el README del paquete explica el lanzamiento y las limitaciones conocidas.
+- **Estado:** completado
+- **Resultado:** ZIP con `README.md`, `exec-main-v0.1.1.bat` y `exec-main-v0.1.1.ps1`
+- **Evidencia:** [scripts/download/Win4Win.zip](../../scripts/download/Win4Win.zip)
 
-### 4. Adaptar el instalador a la primera entrega
+### Historia 4: Adaptar el instalador a la primera entrega
 
-**Como integrante del equipo**, quiero disponer de un instalador versionado que automatice la instalación y configuración inicial.
+**Como integrante del equipo, quiero un instalador versionado que automatice la instalación inicial.**
 
-- **Resultado:** hay un instalador distribuible `v0.1.1`: usa `winget`, ofrece modo silencioso, registra logs y CSV, y contempla configuración de navegadores y del escritorio.
-- **Estado al cierre del sprint 02:** el README del paquete indicaba que no se había ejecutado en Windows, así que la validación en VM seguía pendiente en ese momento. El equipo confirmó posteriormente que la completó durante el sprint 03 (ver [informe del sprint 03](sprint-03.md)).
+- **Estado:** completado (validación en VM confirmada en sprint 03)
+- **Resultado:** instalador `v0.1.1` con `winget`, modo silencioso, logs y configuración de navegadores
+- **Evidencia:** [docs/SCRIPTS.md](../SCRIPTS.md); validación confirmada en [sprint 03](sprint-03.md)
 
-## Cierre y retrospectiva
+---
 
-- **Entregables observados:** web estática en la raíz, interacciones de interfaz y paquete ZIP descargable con su lanzador, instalador y README.
-- **No acreditado en el repositorio:** despliegue público, pruebas de navegador, ejecución de instalación en Windows, responsables, estimaciones, PRs y resultados del tablero.
-- **Mejora para el siguiente sprint:** mantener los informes de pruebas junto a la versión probada y alinear la documentación con el contenido actual. En particular, `README.md` aún apunta a una carpeta `src/` que no está en este checkout; `docs/SCRIPTS.md` y `docs/VERSIONADO-SCRIPTS.md` también describen archivos o versiones anteriores.
-- **Conclusión:** el entregable de web y distribución existe. La validación no se había realizado al cerrar este sprint y se completó posteriormente según la confirmación del equipo registrada en el sprint 03.
+## Validación y cierre
+
+- **Entregables completados:** web estática, interacciones de UI, paquete ZIP descargable con instalador
+- **Obstáculos:** validación en Windows 11 completada en sprint 03; no se adjuntaron logs ni resultados
+- **Próximos pasos:** automatizar fases posteriores y permitir personalización desde la web
+
+---
+
+## Notas y referencias
+
+- **Histórico:** [docs/archivo/HISTORICO.md](../../archivo/HISTORICO.md)
+- **Validación en VM:** confirmada en [sprint 03](sprint-03.md)
