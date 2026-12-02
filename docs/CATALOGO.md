@@ -1,6 +1,6 @@
 # Catálogo de programas (fase inicial)
 
-IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma se instala por nombre y aTube Catcher por instalador `.exe` descargado. La guía del instalador actual recoge el orden de ejecución de la v0.2.1, con el DNIe al final. Ver [SCRIPT.md](SCRIPT.md).
+IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma se instala por nombre y aTube Catcher por instalador `.exe` descargado. La guía del instalador distingue el ZIP v0.2.1 de la v0.3.0 en desarrollo. En ambas el DNIe se ejecuta al final. Ver [SCRIPT.md](SCRIPT.md).
 
 | Categoría | Programa | ID winget (a verificar) | Configuración / extras |
 |-----------|----------|-------------------------|------------------------|

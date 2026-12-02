@@ -3,7 +3,7 @@ Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $env:LOCALAPPDATA 'win4win\Registros'
-$worker = Join-Path $PSScriptRoot 'Win4Win-Motor-v0.2.1.ps1'
+$worker = Join-Path $PSScriptRoot 'Win4Win-Motor-v0.3.0.ps1'
 $powershell = Join-Path $PSHOME 'powershell.exe'
 
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -13,13 +13,13 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
         $launch = '-NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $PSCommandPath
         Start-Process -FilePath $powershell -Verb RunAs -ArgumentList $launch
     } catch {
-        [void][Windows.Forms.MessageBox]::Show('Se necesitan permisos de administrador para instalar.', 'win4win')
+        [void][Windows.Forms.MessageBox]::Show('Se necesitan permisos de administrador para instalar.', 'Win4Win v0.3.0 (desarrollo)')
     }
     return
 }
 
 $form = New-Object Windows.Forms.Form
-$form.Text = 'win4win'
+$form.Text = 'Win4Win v0.3.0 (desarrollo)'
 $form.ClientSize = New-Object Drawing.Size(540, 288)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedDialog'
@@ -46,8 +46,8 @@ function New-Button($caption, $left, $width) {
     return $control
 }
 
-$title = New-Label 'win4win' 20 56 30
-$status = New-Label 'Listo para instalar y configurar las aplicaciones.' 89 44 12
+$title = New-Label 'Win4Win v0.3.0 (desarrollo)' 20 56 30
+$status = New-Label 'Listo para instalar y actualizar las aplicaciones.' 89 44 12
 $tarea = New-Label '' 133 28 11
 $tarea.Width = 400
 $porcentaje = New-Label '0 %' 133 28 11
@@ -131,7 +131,7 @@ $open.Add_Click({
         New-Item -Path $folder -ItemType Directory -Force | Out-Null
         Start-Process -FilePath (Join-Path $env:WINDIR 'explorer.exe') -ArgumentList ('"{0}"' -f $folder)
     } catch {
-        [void][Windows.Forms.MessageBox]::Show('No se pudo abrir la carpeta de registros.', 'win4win')
+        [void][Windows.Forms.MessageBox]::Show('No se pudo abrir la carpeta de registros.', 'Win4Win v0.3.0 (desarrollo)')
     }
 })
 

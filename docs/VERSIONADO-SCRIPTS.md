@@ -1,3 +1,12 @@
+## v0.3.0
+
+**Estado de desarrollo.** Los programas del catálogo que ya están instalados
+se actualizan con WinGet por ID exacto. Los que faltan se instalan y el DNIe
+sigue al final. Las actualizaciones reales están pendientes de prueba en VM.
+
+Consulta el [lanzador de desarrollo](../scripts-dev/Win4Win-v0.3.0.bat) y
+el [historial de cambios](SCRIPT-CHANGELOG.md).
+
 ## v0.2.1
 
 El DNIe pasa al último paso de la instalación, después de las demás aplicaciones y ajustes. Si Windows pide confirmar el editor del controlador, el aviso se presenta al final.
@@ -117,8 +126,8 @@ y copia sin sobrescritura. Los registros y el resumen CSV se guardaban en
 - La versión se ha descrito para Windows 11 ya instalado, aunque el encabezado
   del script indica compatibilidad con Windows 10/11.
 - Todavía no incluye `winget upgrade`, limpieza del sistema, gestión de
-  programas de arranque ni optimización del disco; estas funciones están
-  previstas para `v0.3.0`.
+  programas de arranque ni optimización del disco. La fase 2 se reparte entre
+  las versiones v0.3.0, v0.3.1 y v0.3.2.
 - La instalación de Windows 11 desatendida se mantiene fuera de esta versión.
 - El script necesita revisar antes de publicarse las fuentes, hashes y la
   inclusión de datos de `copia_config`.
@@ -129,7 +138,8 @@ y copia sin sobrescritura. Los registros y el resumen CSV se guardaban en
 
 | Versión  | Cambios previstos                                                          |
 | -------- | -------------------------------------------------------------------------- |
-| `v0.3.0` | Actualización de programas, optimización, limpieza y gestión del arranque. |
+| `v0.3.1` | Gestión de programas de arranque, con excepciones para el antivirus y los necesarios. |
+| `v0.3.2` | Limpieza y optimización de disco. |
 | `v0.4.0` | Instalación desatendida de Windows 11 mediante USB/ISO.                    |
 | `v0.5.0` | Selección de programas y ajustes desde la web.                             |
 | `v1.0.0` | Versión estable y desplegada.                                              |

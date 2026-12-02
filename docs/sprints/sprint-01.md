@@ -80,7 +80,7 @@ Cada fila representa un sprint quincenal propuesto, no un compromiso cerrado. Pr
 | 04 | Ampliar y verificar el catálogo de la v0.1.0 | Programas restantes verificados por lotes, licencia y fuentes oficiales, repetición e incidencias. Dividir si no cabe. |
 | 05 | Preparar la primera entrega integrada | Descarga versionada, instrucciones, pruebas de extremo a extremo y revisión de accesibilidad. No publicar si faltan criterios o pruebas. |
 | 06 | Configurar navegadores y entorno | Opciones seguras y verificables en VM; evitar restaurar datos personales. |
-| 07 | Evaluar y construir automatizaciones adicionales | Actualización de programas, arranque, limpieza y optimización por tareas independientes; confirmar acciones destructivas y probar selectivamente. |
+| 07 | Evaluar y construir automatizaciones adicionales | v0.3.0 para actualizar programas, v0.3.1 para gestionar el arranque y v0.3.2 para limpiar y optimizar el disco. Confirmar acciones destructivas y probar cada entrega. |
 | 08 | Investigar instalación de Windows | Decidir alcance y mecanismo de instalación desatendida, requisitos y seguridad; ensayar en un disco virtual separado, no en el anfitrión. |
 | 09 | Desarrollar y probar el flujo de instalación de Windows | Solo tras aprobar el diseño; puede requerir varios sprints. |
 | 10 | Diseñar y probar la selección desde la web | Definir combinaciones factibles usando artefactos predefinidos y versionados, sin generar scripts al vuelo; implementación posterior según la decisión. |

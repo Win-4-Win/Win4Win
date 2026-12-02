@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
  win4win para Windows 10/11
- Uso: .\Win4Win-Motor-v0.2.1.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio]
+ Uso: .\Win4Win-Motor-v0.3.0.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio]
  IMPORTANTE: ejecutar en la sesion del usuario final (no SYSTEM).
  Los EXE externos solo se ejecutan si tienen firma Authenticode valida.
 #>
@@ -60,9 +60,9 @@ function Test-Winget {
  }
 }
 function Invocar-Winget([string]$Nombre,[string]$Id,[string]$Patron) {
- if (-not $VerificarDescargas -and (Test-Instalado $Patron)) { Registrar $Nombre 'OMITIDO' 'Ya instalado'; return }
+ $actualizar = -not $VerificarDescargas -and (Test-Instalado $Patron)
  if (-not $wingetDisponible) {
-  if ($Id -eq 'Google.Chrome' -and -not $VerificarDescargas) { Instalar-ChromeMsi }
+  if ($Id -eq 'Google.Chrome' -and -not $VerificarDescargas -and -not $actualizar) { Instalar-ChromeMsi }
   else { Registrar $Nombre 'FALLO' 'WinGet no disponible. Revisa App Installer.' }
   return
  }
@@ -84,18 +84,30 @@ function Invocar-Winget([string]$Nombre,[string]$Id,[string]$Patron) {
   }
   return
  }
+ $operacion = if ($actualizar) { 'upgrade' } else { 'install' }
  $codigo = -1
  for ($i=1; $i -le 3; $i++) {
   try {
-   & winget.exe install --id $Id --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+   & winget.exe $operacion --id $Id --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
    $codigo = $LASTEXITCODE
   } catch { $codigo = -1; Write-Warning $_ }
-  if ($codigo -eq 0 -or $codigo -eq -1978335189 -or (Test-Instalado $Patron)) { break }
+  if ($codigo -eq 0 -or $codigo -eq -1978335189 -or (-not $actualizar -and (Test-Instalado $Patron))) { break }
   # Reintentar solo errores de red conocidos, no fallos de hash o instalador
   if (@(-2147012867,-2147012889,-2147012894,-2147012866,-2147012865) -notcontains $codigo) { break }
   if ($i -lt 3) { Start-Sleep -Seconds (5 * $i) }
  }
- if ($codigo -eq 3010 -or $codigo -eq 1641) { $script:ReinicioPendiente = $true }
+ if ($codigo -in @(3010,1641,0x8A150109,0x8A15010A,0x8A15010B)) { $script:ReinicioPendiente = $true }
+ if ($actualizar) {
+  $detalle = "WinGet upgrade: $codigo (0x{0:X8})" -f $codigo
+  if ($codigo -in @(0,3010,1641,0x8A150109,0x8A15010B)) {
+   Registrar $Nombre 'OK' "Actualizado. $detalle"
+  } elseif ($codigo -eq 0x8A15002B) {
+   Registrar $Nombre 'OMITIDO' "Sin actualización aplicable. $detalle"
+  } else {
+   Registrar $Nombre 'FALLO' "No se pudo actualizar. $detalle"
+  }
+  return
+ }
  if (Test-Instalado $Patron) {
   Registrar $Nombre 'OK' "Winget: $codigo"
  } elseif ($Id -eq 'Google.Chrome') {
@@ -310,8 +322,8 @@ try {
  Publicar-Progreso 'Preparando la instalación'
  $wingetDisponible = Test-Winget
  $script:PasosCompletados++
- foreach ($p in $Programas) { Ejecutar-Paso "Instalar $($p.Nombre)" { Invocar-Winget $p.Nombre $p.Id $p.Patron } }
- Ejecutar-Paso 'Instalar AutoFirma' { Invocar-Winget 'AutoFirma' 'SpanishGovernment.Autofirma' 'AutoFirma' }
+ foreach ($p in $Programas) { Ejecutar-Paso "Instalar o actualizar $($p.Nombre)" { Invocar-Winget $p.Nombre $p.Id $p.Patron } }
+ Ejecutar-Paso 'Instalar o actualizar AutoFirma' { Invocar-Winget 'AutoFirma' 'SpanishGovernment.Autofirma' 'AutoFirma' }
  Ejecutar-Paso 'Instalar aTube Catcher' { Instalar-Exe 'aTube Catcher' $UrlATube 'aTube' '/S' }
  if ($VerificarDescargas) {
   Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent'

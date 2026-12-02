@@ -1,6 +1,21 @@
 # Instalador de Win4Win
 
-**Versión actual: v0.2.1.** Instala aplicaciones sobre un Windows existente y aplica una configuración básica a los navegadores y, si se aporta una copia, al entorno del usuario. El catálogo de esta versión es fijo. [Historial de cambios](SCRIPT-CHANGELOG.md)
+**Versión de desarrollo: v0.3.0. Versión del ZIP de descarga: v0.2.1.** Instala aplicaciones sobre un Windows existente y aplica una configuración básica a los navegadores y, si se aporta una copia, al entorno del usuario. El catálogo de esta versión es fijo. [Historial de cambios](SCRIPT-CHANGELOG.md)
+
+## v0.3.0 en desarrollo
+
+La copia de [`scripts-dev`](../scripts-dev) inicia la fase 2 con actualizaciones
+por ID exacto de WinGet para programas del catálogo ya instalados. Las
+aplicaciones que faltan siguen instalándose y el DNIe se ejecuta al final.
+Para probarla en una VM de Windows 11, abre el
+[lanzador de desarrollo](../scripts-dev/Win4Win-v0.3.0.bat). El motor usa
+`winget upgrade` para los programas del catálogo detectados como instalados
+y recoge el resultado de cada actualización en el CSV. Las actualizaciones
+reales quedan pendientes de validar en la VM.
+
+La gestión del arranque está prevista para la **v0.3.1**. La limpieza y
+la optimización de disco quedan para la **v0.3.2**. El flujo y las
+instrucciones de descarga de abajo corresponden al ZIP v0.2.1.
 
 ## Requisitos
 

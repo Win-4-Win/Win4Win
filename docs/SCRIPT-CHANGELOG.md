@@ -2,6 +2,12 @@
 
 Versiones de la más reciente a la más antigua. La guía de la versión actual está en [SCRIPT.md](SCRIPT.md).
 
+## v0.3.0 — En desarrollo
+
+- El motor usa WinGet para actualizar por ID exacto los programas del catálogo ya instalados e instala los que faltan.
+- El informe registra las actualizaciones aplicadas, las omitidas por falta de una actualización aplicable, los fallos y los reinicios pendientes.
+- El lanzador está en [`scripts-dev`](../scripts-dev/Win4Win-v0.3.0.bat). Falta validar las actualizaciones reales en una VM de Windows 11.
+
 ## v0.2.1 — 2026-12-01
 
 - El DNIe pasa al último paso de la instalación, después de las demás aplicaciones y ajustes. Si Windows pide confirmar el editor del controlador, el aviso se presenta al final.

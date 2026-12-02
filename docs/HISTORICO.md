@@ -2,6 +2,15 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-02 — Reparto de las entregas de la fase 2
+
+- Se registra la decisión 20. La v0.3.0 incorpora actualizaciones del catálogo mediante WinGet, la v0.3.1 se centra en el arranque y la v0.3.2 en la limpieza y optimización del disco. [Hoja de ruta](VERSIONES.md)
+
+## 2026-12-02 — Inicio de Win4Win v0.3.0
+
+- Se crea una versión de desarrollo en [`scripts-dev`](../scripts-dev) basada en la v0.2.1. El primer cambio es actualizar con WinGet los programas del catálogo que ya estén instalados.
+- La gestión del arranque, la limpieza y la optimización de disco quedan pendientes. [Guía del instalador](SCRIPT.md#v030-en-desarrollo)
+
 ## 2026-12-02 — Documentación de Win4Win v0.2.1
 
 - Se actualizan la [guía](SCRIPT.md), el [historial de cambios](SCRIPT-CHANGELOG.md) y el [versionado](VERSIONES.md) para reflejar que el DNIe se ejecuta al final, después de las demás aplicaciones y ajustes.
