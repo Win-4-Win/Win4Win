@@ -4,7 +4,7 @@
 
 | Versión    | Estado        | Detalles                                                                                                                                               |
 | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **v0.2.1** | ✅ Disponible | Instalador con interfaz gráfica, motor separado y DNIe al final. Consulta la [guía](../SCRIPT.md) y el [historial de cambios](../SCRIPT-CHANGELOG.md). |
+| **v0.3.0** | Finalizada | Actualizaciones con WinGet, dos archivos de registro y diagnóstico del DNIe. [Guía](../SCRIPT.md) |
 
 ---
 
@@ -12,7 +12,8 @@
 
 | Versión    | Contenido                                                                                                                                                                                                                               | Fase |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| **v0.3.0** | Actualizar (upgrade) los programas ya instalados, evitar que los programas se inicien con Windows (salvo antivirus y los necesarios), limpieza con las categorías del Liberador de espacio en disco de Windows y optimización de disco. | 2    |
+| **v0.3.1** | Gestión de programas de arranque, con excepciones para el antivirus y los necesarios. | 2 |
+| **v0.3.2** | Limpieza mediante el Liberador de espacio en disco de Windows y optimización del disco. | 2 |
 | **v0.4.0** | Instalación de Windows 11 desatendida (USB/ISO).                                                                                                                                                                                        | 2    |
 | **v0.5.0** | La web permite elegir programas/ajustes (catálogo en JSON).                                                                                                                                                                             | 3    |
 | **v1.0.0** | Estable y desplegada.                                                                                                                                                                                                                   | —    |
@@ -33,6 +34,6 @@ Orden y contenido sujetos a cambios en la planificación de cada sprint.
 Se usa **Versionado Semántico** (`MAYOR.MENOR.PARCHE`) con `0.x` mientras el producto no esté listo para producción real:
 
 - `0.MENOR.0`: nueva funcionalidad
-- `0.x.PARCHE`: correcciones sin funcionalidad nueva
+- `0.x.PARCHE`: correcciones sin funcionalidad nueva, con v0.3.1 y v0.3.2 reservadas para entregas incrementales de la fase 2
 - `1.0.0`: primera versión estable y desplegada (fases 1 y 2 completas y probadas)
 - **Etiquetas Git:** `v0.1.0`, `v0.2.0`… (una release por versión)

@@ -1,6 +1,6 @@
 # Catálogo
 
-IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma se instala por nombre y aTube Catcher por instalador `.exe` descargado. La guía del instalador distingue el ZIP v0.2.1 de la v0.3.0 en desarrollo. En ambas el DNIe se ejecuta al final. Ver [SCRIPT.md](SCRIPT.md).
+Catálogo de Win4Win v0.3.0. Las aplicaciones gestionadas con WinGet, incluida AutoFirma, se actualizan por ID exacto si ya están instaladas. aTube Catcher y DNIe se instalan mediante descarga directa. El DNIe se ejecuta al final. Consulta el [orden de instalación](SCRIPT.md).
 
 | Programa                 | Descrición                                                               |
 | ------------------------ | ------------------------------------------------------------------------ |
@@ -13,9 +13,9 @@ IDs de `winget` usados en el prototipo (`script/instalar_todo.ps1`). AutoFirma s
 | **Adobe Acrobat Reader** | Lector de archivos PDF                                                   |
 | **PDFgear**              | Herramienta alternativa para gestionar PDFs                              |
 | **AutoFirma**            | Firma electrónica de documentos (firma digital)                          |
-| **DNIe**                 | Lector de DNI electrónico                                                |
+| **DNIe**                 | Controlador y software para usar el DNI electrónico                                                |
 | **aTube Catcher**        | Descargador y convertidor de vídeos                                      |
 
 ---
 
-**Nota:** ver [SCRIPTS.md](SCRIPTS.md) para detalles técnicos del instalador.
+**Nota:** ver [SCRIPT.md](SCRIPT.md) para detalles técnicos del instalador.

@@ -2,6 +2,11 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-04 — Cierre de Win4Win v0.3.0
+
+- Queda finalizada la v0.3.0 en [`scripts/`](../../scripts). Incluye actualización de aplicaciones con WinGet, dos archivos de registro y diagnóstico del DNIe. [Historial de cambios](../SCRIPT-CHANGELOG.md)
+- El paquete v0.3.0 se prepara en `scripts/download/`. El botón de la web aún apunta al nombre anterior. La [hoja de ruta](SCRIPT-HOJA-RUTA.md) mantiene el arranque para v0.3.1 y la limpieza y optimización de disco para v0.3.2.
+
 ## 2026-12-02 — Diagnóstico del DNIe en desarrollo
 
 - El motor de desarrollo guarda el diagnóstico de Windows Installer si el DNIe devuelve 1603. La opción `-SoloDNIe` abre el asistente del DNIe por separado. [Guía del instalador](SCRIPT.md)
