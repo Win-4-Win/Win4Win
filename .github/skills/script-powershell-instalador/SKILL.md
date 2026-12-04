@@ -5,7 +5,7 @@ description: "Use when se crea o modifica un script PowerShell/bat del instalado
 
 # Scripts del instalador
 
-Antes de editar, lee [docs/SCRIPTS.md](../../../docs/SCRIPTS.md) y `script/instalar_todo.ps1` y sigue su estilo.
+Antes de editar, lee [docs/SCRIPTS.md](../../../docs/SCRIPTS.md) y `scripts/exec-main-v0.1.1.ps1` y sigue su estilo.
 
 ## Orden de fases (buenas prácticas)
 Instalar/actualizar programas (`winget upgrade`) → configurar programas → personalizar entorno → arranque, limpieza y optimización de disco. Drivers y Windows Update quedan fuera del alcance (los gestiona Windows).

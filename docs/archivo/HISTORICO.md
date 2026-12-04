@@ -17,12 +17,33 @@ Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
 ## 2026-12-02 — Documentación de Win4Win v0.2.1
 
-- Se actualizan la [guía](SCRIPT.md), el [historial de cambios](SCRIPT-CHANGELOG.md) y el [versionado](VERSIONES.md) para reflejar que el DNIe se ejecuta al final, después de las demás aplicaciones y ajustes.
+## 2026-12-02 — Plantilla y reorganización de sprints
 
-## 2026-11-27 — Documentación del instalador
+- Se crea una plantilla genérica, breve y clara para sprints: `docs/sprints/PLANTILLA_SPRINT.md`.
+- Se reorganiza la estructura de `docs/sprints/` con README y archivos individuales por sprint usando la plantilla.
+- Se actualizan los informes de los sprints 01, 02 y 03 con la nueva estructura breve, manteniendo toda la información: objetivo, historias con estado/resultado/evidencia, validación, obstáculos y próximos pasos.
+- Se eliminan los archivos detallados de `docs/archivo/` (sprint-01-propuesta.md, sprint-02-detalle.md, sprint-03-detalle.md); todos los sprints viven ahora solo en `docs/sprints/`.
+- Se documenta el flujo de sprints en AGENTS.md. Esta organización simplifica el seguimiento actual sin duplicados.
 
-- Se documentan los cambios de las versiones v0.2.0, v0.1.1 y v0.1.0 en [SCRIPT-CHANGELOG.md](SCRIPT-CHANGELOG.md).
-- Se documentan el catálogo, el flujo, la interfaz y los pasos de uso de la revisión actual, contrastados con los scripts y el ZIP local. [SCRIPT.md](SCRIPT.md)
+## 2026-12-01 — Reorganización de la documentación
+
+- Se simplifican README, AGENTS y las fuentes de decisiones, catálogo, scripts y versiones para separar el estado vigente del contexto histórico.
+- Se archivan el borrador no iniciado del sprint 01, las propuestas de nombres descartadas, el detalle largo de los sprints 02 y 03 y la ficha histórica de `v0.1.0`. Los informes actuales enlazan a sus versiones completas.
+- Se retira el contenido extenso de las guías de Git y nombres; sus rutas quedan como punteros para conservar referencias de esta bitácora.
+- Se actualizan las skills para apuntar a la documentación y al script actuales. No cambian el alcance de producto ni el comportamiento de la web o del instalador.
+
+## 2026-12-01 — Validación del paso 3 del sprint 03
+
+- El equipo confirma que se completó la validación de instalación limpia y repetible del sprint 03 en una VM de Oracle VirtualBox con Windows 11, 4 núcleos y 4 GB de RAM.
+- Se actualiza el [informe del sprint 03](sprints/sprint-03.md). Los logs y los detalles de las ejecuciones no se han añadido al repositorio.
+- Esta confirmación actualiza el estado descrito en la retrospectiva inicial del sprint, que reflejaba la falta de evidencia disponible en ese momento.
+
+## 2026-12-01 — Registro retrospectivo de los sprints 02 y 03
+
+- Se crean los informes de cierre de [sprint 02](sprints/sprint-02.md) y [sprint 03](sprints/sprint-03.md) a partir de los archivos de la web y del instalador, no solo de la planificación.
+- El repositorio acredita la web estática y el paquete `v0.1.1`; el README del paquete declara que el instalador no se ha ejecutado en Windows, por lo que la validación en VM queda pendiente de evidencia.
+- Se registran discrepancias documentales y de alcance detectadas durante la revisión, sin cambiar decisiones del proyecto.
+
 ## 2026-11-25 — Mejoras de accesibilidad en la web
 
 - Se retiran los enlaces ficticios de CV y redes de los perfiles hasta disponer de destinos reales.
