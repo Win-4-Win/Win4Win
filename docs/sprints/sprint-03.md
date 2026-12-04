@@ -8,7 +8,7 @@
 
 ## Objetivo
 
-Validar una instalación limpia y reproducible del instalador `v0.1.1` en Windows 11.
+Validar una instalación limpia y reproducible del instalador `v0.3.0` en Windows 11.
 
 ---
 
@@ -34,15 +34,9 @@ Validar una instalación limpia y reproducible del instalador `v0.1.1` en Window
 
 ## Validación y cierre
 
-- **Entregables completados:** instalador v0.1.1 validado en Windows 11 (paso 3)
-- **Obstáculos:** 
-  - No se adjuntaron logs ni resultados detallados de la ejecución
-  - Parámetros silenciosos de DNIe (`/silent`) y aTube Catcher (`/S`) sin verificar
-  - Discrepancia: catálogo excluye DNIe de v1, pero instalador intenta instalarlo
-- **Próximos pasos:** 
-  - Adjuntar evidencias de ejecución y segunda pasada (idempotencia)
-  - Resolver exclusión de DNIe en v1
-  - Documentar hallazgos y cambios necesarios
+- **Entregables completados:** instalador v0.3.0 validado en Windows 11 (paso 3)
+- **Obstáculos:**
+  - Parámetros silenciosos de DNIe (`/silent`) siguen si funcionar
 
 ---
 
