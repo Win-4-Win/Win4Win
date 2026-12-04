@@ -13,7 +13,7 @@ Catálogo de Win4Win v0.3.0. Las aplicaciones gestionadas con WinGet, incluida A
 | **Adobe Acrobat Reader** | Lector de archivos PDF                                                   |
 | **PDFgear**              | Herramienta alternativa para gestionar PDFs                              |
 | **AutoFirma**            | Firma electrónica de documentos (firma digital)                          |
-| **DNIe**                 | Controlador y software para usar el DNI electrónico                                                |
+| **DNIe**                 | Controlador y software para usar el DNI electrónico                      |
 | **aTube Catcher**        | Descargador y convertidor de vídeos                                      |
 
 ---
