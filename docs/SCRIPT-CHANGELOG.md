@@ -2,6 +2,14 @@
 
 Versiones de la más reciente a la más antigua. La guía de la versión actual está en [SCRIPT.md](SCRIPT.md).
 
+## v0.3.0 — Finalizada
+
+- El motor usa WinGet para actualizar por ID exacto los programas del catálogo ya instalados e instala los que faltan.
+- El informe registra las actualizaciones aplicadas, las omitidas por falta de una actualización aplicable, los fallos y los reinicios pendientes.
+- La interfaz muestra la tarea activa con «Instalando» y el porcentaje completado. Cada ejecución guarda `instalacion.log` y `errores.txt`.
+- El DNIe se ejecuta al final. El código 1603 añade el diagnóstico disponible a `errores.txt`, y `-SoloDNIe` permite abrir el asistente por separado.
+- La versión final está en [`scripts/`](../scripts) y en su [paquete v0.3.0](../scripts/download/Win4Win-v0.3.0.zip). El botón de descarga de la web aún apunta al nombre anterior.
+
 ## v0.2.1 — 2026-12-01
 
 - El DNIe pasa al último paso de la instalación, después de las demás aplicaciones y ajustes. Si Windows pide confirmar el editor del controlador, el aviso se presenta al final.

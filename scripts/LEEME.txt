@@ -1,30 +1,9 @@
-﻿Win4Win v0.2.1
-Windows 10 y 11 de 64 bits
+﻿
+DNIe y código 1603
+La ejecución habitual instala el DNIe al final en modo silencioso.
+Si devuelve 1603, consulta errores.txt en la carpeta de registros.
+Para abrir solo el asistente del DNIe, ejecuta desde scripts-dev:
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.3.0.ps1" -SoloDNIe
 
-1. Extrae el ZIP completo en una carpeta.
-2. Abre win4win.bat y acepta el aviso de administrador con tu cuenta.
-3. Pulsa Iniciar instalación.
-
-La ventana muestra la tarea activa y el porcentaje de pasos completados.
-Abrir registros abre la carpeta de
-la última ejecución iniciada desde esa ventana. Los registros de todas
-las ejecuciones se guardan en %LOCALAPPDATA%\win4win\Registros.
-Cada ejecución incluye un informe CSV y un registro de PowerShell.
-Desde la interfaz se guardan también la salida y los errores del motor.
-
-Para comprobar las descargas desde CMD, sin instalar aplicaciones:
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.2.1.ps1" -VerificarDescargas
-
-Se necesita acceso a Internet y una versión reciente de App Installer
-(WinGet). La comprobación prueba los paquetes WinGet, el MSI de respaldo
-de Chrome, DNIe, aTube Catcher y los archivos de ambas extensiones.
-Los instaladores directos deben tener una firma Authenticode válida.
-
-Las opciones de consola -LimpiarEscritorio y -StartLimpio se conservan.
-La restauración utiliza copia_config cuando existe en la carpeta del
-proyecto y conserva los elementos de escritorio que ya existen.
-
-Cambios en v0.2.1
-El DNIe se instala al final, después de las demás aplicaciones y ajustes.
-Si Seguridad de Windows solicita confirmar el editor del controlador,
-responde al aviso para que Win4Win pueda cerrar y guardar el resultado.
+Cada ejecución guarda instalacion.log y errores.txt. Alguna restauración
+opcional puede crear también una carpeta de respaldo.

@@ -45,7 +45,7 @@ Crear la web de presentación estática y distribuir un instalador inicial (v0.1
 
 - **Estado:** completado (validación en VM confirmada en sprint 03)
 - **Resultado:** instalador `v0.1.1` con `winget`, modo silencioso, logs y configuración de navegadores
-- **Evidencia:** [docs/SCRIPTS.md](../SCRIPTS.md); validación confirmada en [sprint 03](sprint-03.md)
+- **Evidencia:** [historial del instalador](../SCRIPT-CHANGELOG.md#v011--2026-11-17); validación confirmada en [sprint 03](sprint-03.md)
 
 ---
 
@@ -58,6 +58,8 @@ Crear la web de presentación estática y distribuir un instalador inicial (v0.1
 ---
 
 ## Notas y referencias
+
+- La ruta del sprint corresponde al ZIP original. La [guía del instalador](../SCRIPT.md) enlaza al paquete disponible en el repositorio.
 
 - **Histórico:** [docs/archivo/HISTORICO.md](../../archivo/HISTORICO.md)
 - **Validación en VM:** confirmada en [sprint 03](sprint-03.md)
