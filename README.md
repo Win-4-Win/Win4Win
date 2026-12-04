@@ -1,58 +1,89 @@
 # Win4Win
 
-Win4Win es un proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW) para facilitar la puesta a punto de equipos con Windows 11. La idea es ofrecer una web desde la que se descarguen scripts predefinidos y versionados para instalar y configurar programas; la web no generará scripts al vuelo.
+**Automatiza la instalación y configuración de Windows 11** 🖥️
 
-> **Estado actual:** el proyecto está en fase de diseño y planificación. El repositorio contiene documentación de alcance, un prototipo de scripts descrito en `docs/SCRIPTS.md` y una primera versión de la web estática en `src/`.
+[![Estado](https://img.shields.io/badge/Estado-v0.2.1-blue)](docs/archivo/SCRIPT-HOJA-RUTA.md)
+[![Licencia](https://img.shields.io/badge/Licencia-MIT-green)]()
+[![Equipo](https://img.shields.io/badge/Equipo-3%20personas-orange)]()
 
-## Alcance previsto
+## ¿Qué es Win4Win?
 
-La primera versión está planteada como una web estática con HTML, CSS y JavaScript vanilla, y un descargable `.ps1` con lanzador `.bat` que instala el catálogo sobre un Windows 11 ya instalado. El catálogo y los scripts se servirían como archivos estáticos versionados en Git, sin backend ni base de datos en esta versión.
+Una **web + scripts automatizados** que instalan y configuran un Windows 11 limpio en minutos, sin intervención manual. Perfecta para:
 
-La hoja de ruta contempla:
+- 🏢 Empresas que desplieguen múltiples equipos
+- 🎓 Centros educativos con laboratorios
+- 👨‍💻 Desarrolladores que quieren un setup reproducible
+- 🔧 Técnicos que reinstalan Windows frecuentemente
 
-1. Instalar el catálogo y aplicar configuración básica.
-2. Automatizar la puesta a punto, incluyendo actualizaciones de programas, opciones de arranque, limpieza y optimización de disco.
-3. Permitir elegir desde la web los programas y ajustes que se quieren incluir.
+**No es** un instalador del SO; requiere Windows 11 ya instalado.
 
-La instalación desatendida de Windows 11 se plantea para una fase posterior. Los drivers y Windows Update quedan fuera del alcance de los scripts: los gestiona Windows. El orden y el contenido de las versiones son propuestas sujetas a la planificación de los sprints; consulta [`docs/VERSIONES.md`](docs/VERSIONES.md).
+---
 
-## Desarrollo y seguridad
+## ✨ Características
 
-- Equipo de tres personas, con trabajo por sprints.
-- El nombre del proyecto es **Win4Win** y la organización de GitHub es **Win-4-Win**.
-- Se trabajará con ramas y Pull Requests; no se debe integrar directamente en `main`.
-- La automatización prevista usa `winget`. Los scripts que se incorporen deben ser idempotentes, registrar logs, no contener secretos y descargar software de fuentes oficiales.
-- No se incluyen activadores ni cracks. El catálogo debe respetar las licencias de cada programa.
+- **Web de presentación** — Interfaz retro terminal, accesible, responsive
+- **Descargable versionado** — Paquete ZIP con todo lo necesario
+- **Instalación automática** — `winget` + configuración de navegadores, DNIe, firma electrónica
+- **Logs detallados** — CSV y archivos de log por ejecución
+- **Sin activadores** — Software legítimo y gratuito/open source
+- **Fases planificadas** — Mejoras futuras: limpieza, upgrade, Windows desatendido
 
-Los scripts de instalación pueden ejecutar acciones con privilegios de administrador. No ejecutes scripts del proyecto en equipos que no controles; revisa su contenido antes de utilizarlos.
+## 🚀 Usar el instalador
 
-## Web
+Descarga el ZIP desde la web o desde [`scripts/download/Win4Win.zip`](scripts/download/) y sigue las instrucciones del README incluido.
 
-La web estática se encuentra en [`src/`](src/). Para visualizarla, abre `src/index.html` en un navegador.
+⚠️ **Requiere permisos de administrador en Windows 11.**
 
-| Archivo | Función |
-|---------|---------|
-| `src/index.html` | Página principal con todas las secciones. |
-| `src/styles.css` | Estilos retro de terminal (fondo oscuro, texto verde, efecto CRT). |
-| `src/app.js` | Modales de perfil, acordeón FAQ y menú responsive. |
+---
 
-**Secciones de la web:**
-- **Hero:** presentación del proyecto y enlace a la descarga.
-- **Script:** última versión con instrucciones de uso, programas incluidos y enlaces de descarga a `scripts/`.
-- **Quiénes somos:** descripción del proyecto DAW y tarjetas del equipo (Edu, Raúl, José) con modales de perfil.
-- **Preguntas frecuentes:** 10 preguntas sobre el script y el proyecto.
+## 📦 Catálogo (v0.2.1)
 
-## Documentación
+| Categoría       | Programas                             |
+| --------------- | ------------------------------------- |
+| **Navegadores** | Firefox, Chrome, Brave                |
+| **Multimedia**  | VLC, K-Lite Codec Pack, aTube Catcher |
+| **PDF**         | Adobe Reader, PDFgear                 |
+| **Compresión**  | WinRAR                                |
+| **Admin. ES**   | DNIe, AutoFirma (firma digital)       |
 
-- [`docs/DECISIONES.md`](docs/DECISIONES.md): decisiones abiertas y cerradas del diseño.
-- [`docs/HISTORICO.md`](docs/HISTORICO.md): registro cronológico de cambios y decisiones.
-- [`docs/CATALOGO.md`](docs/CATALOGO.md): programas previstos y estado de verificación.
-- [`docs/SCRIPTS.md`](docs/SCRIPTS.md): descripción y estado del prototipo documentado.
-- [`docs/VERSIONADO-SCRIPTS.md`](docs/VERSIONADO-SCRIPTS.md): características y evolución de las versiones del instalador.
-- [`docs/VERSIONES.md`](docs/VERSIONES.md): versionado y hoja de ruta.
-- [`docs/GIT.md`](docs/GIT.md): flujo de trabajo con Git (ramas, commits y Pull Requests).
-- [`docs/NOMBRES.md`](docs/NOMBRES.md): nombre elegido y propuestas consideradas.
+Más detalles: [`docs/CATALOGO.md`](docs/CATALOGO.md)
 
-## Estado de entrega
+---
 
-El proyecto no tiene todavía una versión publicada ni una web desplegada. La web estática en `src/` se puede visualizar localmente abriendo `src/index.html`. No hay pruebas automatizadas disponibles en este checkout.
+## 🛣️ Hoja de ruta
+
+| Versión    | Estado     | Contenido                                     |
+| ---------- | ---------- | --------------------------------------------- |
+| **v0.2.1** | ✅ Actual  | Interfaz gráfica + motor + DNIe final         |
+| **v0.3.0** | 📋 Próximo | Upgrade programas, gestión arranque, limpieza |
+| **v0.4.0** | 🔮 Futuro  | Windows 11 desatendido (USB/ISO)              |
+| **v0.5.0** | 🔮 Futuro  | Elegir programas desde la web                 |
+| **v1.0.0** | 🎯 Meta    | Estable y en producción                       |
+
+Detalles: [`docs/archivo/SCRIPT-HOJA-RUTA.md`](docs/archivo/SCRIPT-HOJA-RUTA.md)
+
+---
+
+## 🛠️ Stack y tecnología
+
+- **Frontend:** HTML5, CSS3, JavaScript vanilla (accesible, responsive, sin dependencias)
+- **Backend:** PowerShell + `.bat` (instaladores nativos de Windows)
+- **Gestor de paquetes:** `winget` (oficial de Microsoft)
+- **Control de versiones:** Git + SemVer (v0.x mientras desarrollo)
+- **Hosting:** Estático (sin servidor)
+
+---
+
+## 👥 Equipo
+
+**Win4Win** es un proyecto final de DAW realizado por **3 estudiantes**:
+
+- 🧑‍💻 Edu
+- 🧑‍💻 Raúl
+- 🧑‍💻 José
+
+---
+
+## 📄 Licencia
+
+[MIT](LICENSE) — Libre para usar, modificar y distribuir.

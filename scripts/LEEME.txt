@@ -1,0 +1,9 @@
+﻿
+DNIe y código 1603
+La ejecución habitual instala el DNIe al final en modo silencioso.
+Si devuelve 1603, consulta errores.txt en la carpeta de registros.
+Para abrir solo el asistente del DNIe, ejecuta desde scripts-dev:
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Win4Win-Motor-v0.3.0.ps1" -SoloDNIe
+
+Cada ejecución guarda instalacion.log y errores.txt. Alguna restauración
+opcional puede crear también una carpeta de respaldo.
