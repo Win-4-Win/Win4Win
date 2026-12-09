@@ -2,6 +2,10 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-09 — Ajuste de arranque de Brave y PDFgear
+
+- La v0.3.1 reconoce BraveUpdateCore y PDF Monitor en las entradas de inicio del usuario y del equipo. Se verifica el respaldo de la clave original con un Registro simulado y se reconstruye el ZIP de distribución.
+
 ## 2026-12-09 — Win4Win v0.3.1 en distribución
 
 - La gestión automática del arranque del catálogo se incorpora a los scripts de distribución y al [ZIP enlazado desde la web](../../scripts/download/Win4Win.zip).

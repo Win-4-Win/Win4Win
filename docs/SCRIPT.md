@@ -15,6 +15,8 @@ conserva los controladores y las entradas que no puede identificar. Guarda un ar
 Para restaurarla, revisa el archivo y aplícalo desde la misma cuenta si la
 aplicación aún no ha vuelto a crear la entrada. La selección y el respaldo se comprobaron con un Registro simulado. Falta validar en una VM.
 
+Win4Win también busca las entradas de inicio de BraveUpdateCore y PDF Monitor en el Registro de todo el equipo. Solo las modifica si reconoce su ejecutable y guarda la clave original en el respaldo.
+
 ## Requisitos
 
 - Windows 10 u 11 de 64 bits y Windows PowerShell 5.1.
