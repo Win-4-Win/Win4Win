@@ -2,18 +2,10 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
-## 2026-12-09 — Win4Win v0.3.1 en distribución
+## 2026-12-09 — Planificación del sprint 04
 
-- La gestión automática del arranque del catálogo se incorpora a los scripts de distribución y al [ZIP enlazado desde la web](../../scripts/download/Win4Win.zip).
-- Se comprueban las rutas, el contenido del ZIP y el filtro de arranque con un Registro simulado. La validación en VM sigue pendiente.
-
-## 2026-12-09 — Arranque limitado al catálogo de Win4Win
-
-- La v0.3.1 desactiva automáticamente las entradas del usuario que coinciden con ejecutables conocidos del catálogo. Se guarda un respaldo antes de cada cambio. [Guía del instalador](../SCRIPT.md)
-
-## 2026-12-04 — Gestión automática del arranque en v0.3.1
-
-- Se añade en `scripts-dev` la desactivación de entradas conocidas de inicio del usuario, con respaldo antes de cada cambio. [Guía del instalador](../SCRIPT.md)
+- Comienza el sprint 04, previsto del 9 al 18 de diciembre, centrado en la entrega `v0.3.1` y mejoras prioritarias de contenido y experiencia de la web.
+- Se registran las historias comprometidas, la revisión UI/UX por todo el equipo y las mejoras opcionales que se trasladarán al siguiente sprint si no hay capacidad. Los resultados y evidencias quedan pendientes de completar durante el sprint. [Informe del sprint 04](sprints/sprint-04.md)
 
 ## 2026-12-04 — Cierre de Win4Win v0.3.0
 

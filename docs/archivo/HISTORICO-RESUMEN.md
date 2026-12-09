@@ -8,7 +8,7 @@ Vistazo rápido a hitos y cambios. **Detalles:** ver [HISTORICO.md](HISTORICO.md
 
 | Fecha          | Hito                                   | Estado                                               |
 | -------------- | -------------------------------------- | ---------------------------------------------------- |
-| **2026-12-09** | Win4Win v0.3.1 | ZIP de distribución con gestión del arranque del catálogo |
+| **2026-12-09** | Planificación del sprint 04            | En curso: v0.3.1 y mejoras web                       |
 | **2026-12-04** | Win4Win v0.3.0 finalizada              | Scripts v0.3.0                                       |
 | **2026-12-02** | Plantilla y reorganización de sprints  | ✅ Sprints en `docs/sprints/` sin duplicados         |
 | **2026-12-01** | Reorganización de documentación        | ✅ Histórico movido a `docs/archivo/`                |
