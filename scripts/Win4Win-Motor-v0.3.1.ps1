@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
  win4win para Windows 10/11
- Uso: .\Win4Win-Motor-v0.3.0.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio] [-SoloDNIe]
+ Uso: .\Win4Win-Motor-v0.3.1.ps1 [-Silencioso] [-LimpiarEscritorio] [-StartLimpio] [-SoloDNIe]
  IMPORTANTE: ejecutar en la sesion del usuario final (no SYSTEM).
  Los EXE externos solo se ejecutan si tienen firma Authenticode valida.
 #>
@@ -305,8 +305,80 @@ function Restaurar-Configuracion {
   } catch { Registrar 'Inicio limpio' 'FALLO' "$_" }
  }
 }
+function Gestionar-Arranque {
+ $ruta = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+ $rutasRelativas = @(
+  'Mozilla Firefox\firefox.exe'
+  'Google\Chrome\Application\chrome.exe'
+  'BraveSoftware\Brave-Browser\Application\brave.exe'
+  'K-Lite Codec Pack\MPC-HC64\mpc-hc64.exe'
+  'K-Lite Codec Pack\MPC-HC\mpc-hc.exe'
+  'VideoLAN\VLC\vlc.exe'
+  'WinRAR\WinRAR.exe'
+  'Adobe\Acrobat DC\Acrobat\Acrobat.exe'
+  'Adobe\Acrobat Reader DC\Reader\AcroRd32.exe'
+  'PDFgear\PDFgear.exe'
+  'PDFgear\PDFLauncher.exe'
+  'AutoFirma\AutoFirma.exe'
+  'aTube Catcher\aTubeCatcher.exe'
+  'DsNET Corp\aTube Catcher 2.0\yct.exe'
+ )
+ $esperadas = @(
+  foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
+   if (-not $base) { continue }
+   foreach ($relativa in $rutasRelativas) { Join-Path $base $relativa }
+  }
+  if ($env:LOCALAPPDATA) {
+   Join-Path $env:LOCALAPPDATA 'Programs\PDFgear\PDFgear.exe'
+   Join-Path $env:LOCALAPPDATA 'Programs\PDFgear\PDFLauncher.exe'
+  }
+ )
+ $cambios = 0
+ try {
+  if (-not (Test-Path -LiteralPath $ruta -ErrorAction Stop)) {
+   Registrar 'Arranque' 'OMITIDO' 'El usuario no tiene entradas en Run.'
+   return
+  }
+  $clave = Get-Item -LiteralPath $ruta
+  $nombres = $clave.GetValueNames()
+ } catch {
+  Registrar 'Arranque' 'FALLO' "No se pudo leer Run: $_"
+  return
+ }
+ foreach ($nombre in $nombres) {
+  if (-not $nombre -or $nombre -match '[\r\n\x00]') { continue }
+  try {
+   if ($clave.GetValueKind($nombre) -ne [Microsoft.Win32.RegistryValueKind]::String) { continue }
+   $valor = $clave.GetValue($nombre)
+   if ($valor -match '[\r\n\x00]' -or $valor -notmatch '^\s*(?:"([^"]+)"|([^\s"]+))(?=\s|$)') { continue }
+   $exe = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
+   if ($exe -notin $esperadas) { continue }
+
+   $carpeta = Join-Path $script:LogDir 'respaldo_arranque'
+   New-Item -Path $carpeta -ItemType Directory -Force | Out-Null
+   $archivo = Join-Path $carpeta ('entrada_{0}.reg' -f [guid]::NewGuid().ToString('N'))
+   $nombreReg = $nombre.Replace('\','\\').Replace('"','\"')
+   $valorReg = $valor.Replace('\','\\').Replace('"','\"')
+   $contenido = @('Windows Registry Editor Version 5.00', '', '[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run]', ('"{0}"="{1}"' -f $nombreReg,$valorReg), '')
+   New-Item -Path $archivo -ItemType File -ErrorAction Stop | Out-Null
+   Set-Content -LiteralPath $archivo -Value $contenido -Encoding Unicode
+   if ($clave.GetValue($nombre) -cne $valor) {
+    Registrar "Arranque: $nombre" 'AVISO' 'La entrada cambió durante la comprobación y se conservó.'
+    continue
+   }
+   Remove-ItemProperty -LiteralPath $ruta -Name $nombre -ErrorAction Stop
+   $cambios++
+   Registrar "Arranque: $nombre" 'OK' "Inicio automático desactivado. Respaldo: $archivo"
+  } catch {
+   Registrar "Arranque: $nombre" 'FALLO' "$_"
+  }
+ }
+ if ($cambios -eq 0) { Registrar 'Arranque' 'OMITIDO' 'No se desactivó ninguna entrada.' }
+}
+
+
 $script:PasosCompletados = 0
-$pasosTotales = $Programas.Count + 8
+$pasosTotales = $Programas.Count + 9
 $archivoProgreso = Join-Path $script:LogDir 'progreso.json'
 
 function Publicar-Progreso([string]$Tarea) {
@@ -392,6 +464,7 @@ try {
    Ejecutar-Paso 'Configurar Brave' { Configurar-Chromium 'HKLM:\SOFTWARE\Policies\BraveSoftware\Brave' 'Brave' $null }
    Ejecutar-Paso 'Configurar Firefox' { Configurar-Firefox }
    Ejecutar-Paso 'Restaurar configuración' { Restaurar-Configuracion }
+   Ejecutar-Paso 'Gestionando el arranque' { Gestionar-Arranque }
   Ejecutar-Paso 'Instalando «DNIe»' { Instalar-Exe 'DNIe' $UrlDNIe 'DNIe|DNI electr|Tarjetas DNI' '/silent' }
   # El middleware DNIe puede no registrarse con ese nombre; avisar y no declarar exito sin prueba.
   if (-not $VerificarDescargas -and -not (Test-Instalado 'DNIe|DNI electr|Tarjetas DNI')) { Write-Warning 'DNIe no confirmado. Revisar log, firma, codigo de salida y Panel de control > Programas.' }

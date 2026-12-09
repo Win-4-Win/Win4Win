@@ -1,6 +1,6 @@
 # Catálogo
 
-Catálogo de Win4Win v0.3.0. Las aplicaciones gestionadas con WinGet, incluida AutoFirma, se actualizan por ID exacto si ya están instaladas. aTube Catcher y DNIe se instalan mediante descarga directa. El DNIe se ejecuta al final. Consulta el [orden de instalación](SCRIPT.md).
+Catálogo de Win4Win v0.3.1. Las aplicaciones gestionadas con WinGet, incluida AutoFirma, se actualizan por ID exacto si ya están instaladas. aTube Catcher y DNIe se instalan mediante descarga directa. El DNIe se ejecuta al final. Consulta el [orden de instalación](SCRIPT.md).
 
 | Programa                 | Descrición                                                               |
 | ------------------------ | ------------------------------------------------------------------------ |

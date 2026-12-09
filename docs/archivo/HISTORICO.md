@@ -2,6 +2,19 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-09 — Win4Win v0.3.1 en distribución
+
+- La gestión automática del arranque del catálogo se incorpora a los scripts de distribución y al [ZIP enlazado desde la web](../../scripts/download/Win4Win.zip).
+- Se comprueban las rutas, el contenido del ZIP y el filtro de arranque con un Registro simulado. La validación en VM sigue pendiente.
+
+## 2026-12-09 — Arranque limitado al catálogo de Win4Win
+
+- La v0.3.1 desactiva automáticamente las entradas del usuario que coinciden con ejecutables conocidos del catálogo. Se guarda un respaldo antes de cada cambio. [Guía del instalador](../SCRIPT.md)
+
+## 2026-12-04 — Gestión automática del arranque en v0.3.1
+
+- Se añade en `scripts-dev` la desactivación de entradas conocidas de inicio del usuario, con respaldo antes de cada cambio. [Guía del instalador](../SCRIPT.md)
+
 ## 2026-12-04 — Cierre de Win4Win v0.3.0
 
 - Queda finalizada la v0.3.0 en [`scripts/`](../../scripts). Incluye actualización de aplicaciones con WinGet, dos archivos de registro y diagnóstico del DNIe. [Historial de cambios](../SCRIPT-CHANGELOG.md)
