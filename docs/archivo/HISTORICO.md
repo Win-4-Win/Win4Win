@@ -2,6 +2,10 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-09 — Detección del ejecutable versionado de Brave
+
+- La v0.3.1 reconoce `BraveUpdateCore.exe` en la carpeta de actualización de Brave, incluidas sus subcarpetas de versión. Se comprueba el filtro con un Registro simulado y se actualiza el ZIP.
+
 ## 2026-12-09 — Ajuste de arranque de Brave y PDFgear
 
 - La v0.3.1 reconoce BraveUpdateCore y PDF Monitor en las entradas de inicio del usuario y del equipo. Se verifica el respaldo de la clave original con un Registro simulado y se reconstruye el ZIP de distribución.

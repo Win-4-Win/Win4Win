@@ -349,6 +349,12 @@ function Gestionar-Arranque {
    foreach ($relativa in $componentes) { Join-Path $base $relativa }
   }
  )
+ $directoriosBrave = @(
+  foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
+   if ($base) { [regex]::Escape((Join-Path $base 'BraveSoftware\Update')) }
+  }
+ )
+ $patronBraveCore = '^(?:{0})\\(?:\d+(?:\.\d+){{1,3}}\\)?BraveUpdateCore\.exe$' -f ($directoriosBrave -join '|')
  $cambios = 0
  foreach ($ruta in $rutas) {
   $arranqueGlobal = $ruta.StartsWith('HKLM:')
@@ -367,11 +373,14 @@ function Gestionar-Arranque {
     $valor = $clave.GetValue($nombre)
     if ($valor -match '[\r\n\x00]' -or $valor -notmatch '^\s*(?:"([^"]+)"|([^\s"]+))(?=\s|$)') { continue }
     $exe = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
+    $esBraveCore = $directoriosBrave.Count -gt 0 -and $exe -match $patronBraveCore
     if ($arranqueGlobal) {
-     if ($nombre -notmatch '^(BraveUpdateCore|PDF\s*Monitor)$' -or $exe -notin $rutasComponentes) { continue }
-     if ($nombre -eq 'BraveUpdateCore' -and [IO.Path]::GetFileName($exe) -ne 'BraveUpdate.exe') { continue }
-     if ($nombre -ne 'BraveUpdateCore' -and [IO.Path]::GetFileName($exe) -ne 'PDFMonitor.exe') { continue }
-    } elseif ($exe -notin $esperadas) { continue }
+     $esEntradaBrave = $nombre -in @('BraveUpdateCore', 'BraveSoftware Update') -and
+      ($esBraveCore -or ($exe -in $rutasComponentes -and [IO.Path]::GetFileName($exe) -eq 'BraveUpdate.exe'))
+     $esEntradaPDF = $nombre -match '^PDF\s*Monitor$' -and $exe -in $rutasComponentes -and
+      [IO.Path]::GetFileName($exe) -eq 'PDFMonitor.exe'
+     if (-not ($esEntradaBrave -or $esEntradaPDF)) { continue }
+    } elseif ($exe -notin $esperadas -and -not $esBraveCore) { continue }
 
     $carpeta = Join-Path $script:LogDir 'respaldo_arranque'
     New-Item -Path $carpeta -ItemType Directory -Force | Out-Null
