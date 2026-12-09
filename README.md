@@ -24,19 +24,19 @@ Una **web + scripts automatizados** que instalan y configuran un Windows 11 limp
 - **Web de presentación** — Interfaz retro terminal, accesible, responsive
 - **Descargable versionado** — Paquete ZIP con todo lo necesario
 - **Instalación automática** — `winget` + configuración de navegadores, DNIe, firma electrónica
-- **Logs detallados** — CSV y archivos de log por ejecución
+- **Logs detallados** — Registro general y archivo de errores por ejecución
 - **Sin activadores** — Software legítimo y gratuito/open source
-- **Fases planificadas** — Mejoras futuras: limpieza, upgrade, Windows desatendido
+- **Fases planificadas** — Mejoras futuras: limpieza, optimización de disco y Windows desatendido
 
 ## 🚀 Usar el instalador
 
-Descarga el ZIP desde la web o desde [`scripts/download/Win4Win.zip`](scripts/download/) y sigue las instrucciones del README incluido.
+Descarga el ZIP desde la web o desde [`scripts/download/Win4Win-v0.3.1.zip`](scripts/download/Win4Win-v0.3.1.zip) y sigue las instrucciones de `LEEME.txt`.
 
 ⚠️ **Requiere permisos de administrador en Windows 11.**
 
 ---
 
-## 📦 Catálogo (v0.2.1)
+## 📦 Catálogo (v0.3.1)
 
 | Categoría       | Programas                             |
 | --------------- | ------------------------------------- |
@@ -54,8 +54,8 @@ Más detalles: [`docs/CATALOGO.md`](docs/CATALOGO.md)
 
 | Versión    | Estado     | Contenido                                     |
 | ---------- | ---------- | --------------------------------------------- |
-| **v0.2.1** | ✅ Actual  | Interfaz gráfica + motor + DNIe final         |
-| **v0.3.0** | 📋 Próximo | Upgrade programas, gestión arranque, limpieza |
+| **v0.3.1** | Actual | Gestión automática del arranque del catálogo |
+| **v0.3.2** | Próxima | Limpieza y optimización de disco |
 | **v0.4.0** | 🔮 Futuro  | Windows 11 desatendido (USB/ISO)              |
 | **v0.5.0** | 🔮 Futuro  | Elegir programas desde la web                 |
 | **v1.0.0** | 🎯 Meta    | Estable y en producción                       |

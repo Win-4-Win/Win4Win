@@ -4,7 +4,7 @@
 
 | Versión    | Estado        | Detalles                                                                                                                                               |
 | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **v0.3.0** | Finalizada | Actualizaciones con WinGet, dos archivos de registro y diagnóstico del DNIe. [Guía](../SCRIPT.md) |
+| **v0.3.1** | Disponible | Gestión automática del arranque del catálogo. [Guía](../SCRIPT.md) |
 
 ---
 
@@ -12,7 +12,6 @@
 
 | Versión    | Contenido                                                                                                                                                                                                                               | Fase |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| **v0.3.1** | Gestión de programas de arranque, con excepciones para el antivirus y los necesarios. | 2 |
 | **v0.3.2** | Limpieza mediante el Liberador de espacio en disco de Windows y optimización del disco. | 2 |
 | **v0.4.0** | Instalación de Windows 11 desatendida (USB/ISO).                                                                                                                                                                                        | 2    |
 | **v0.5.0** | La web permite elegir programas/ajustes (catálogo en JSON).                                                                                                                                                                             | 3    |
@@ -23,6 +22,8 @@ Orden y contenido sujetos a cambios en la planificación de cada sprint.
 ---
 
 ### Histórico de versiones
+
+- **v0.3.0** incorporó las actualizaciones del catálogo con WinGet y el diagnóstico del DNIe.
 
 | Versión    | Contenido                                                                                                                                                                                   | Fase |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |

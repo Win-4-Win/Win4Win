@@ -2,6 +2,16 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
+## 2026-12-09 — Descarga de v0.3.1 con nombre versionado
+
+- El enlace de `index.html` y la documentación actual apuntan a `scripts/download/Win4Win-v0.3.1.zip`. Se elimina el alias `Win4Win.zip` y no se mantiene un nombre estable sin versión.
+- Se actualiza la decisión 18 para usar un ZIP por versión (`Win4Win-vX.Y.Z.zip`), conservando la excepción para distribuir los scripts y su README. [Decisiones](DECISIONES.md)
+
+## 2026-12-09 — Planificación del sprint 04
+
+- Comienza el sprint 04, previsto del 9 al 18 de diciembre, centrado en la entrega `v0.3.1` y mejoras prioritarias de contenido y experiencia de la web.
+- Se registran las historias comprometidas, la revisión UI/UX por todo el equipo y las mejoras opcionales que se trasladarán al siguiente sprint si no hay capacidad. Los resultados y evidencias quedan pendientes de completar durante el sprint. [Informe del sprint 04](sprints/sprint-04.md)
+
 ## 2026-12-04 — Cierre de Win4Win v0.3.0
 
 - Queda finalizada la v0.3.0 en [`scripts/`](../../scripts). Incluye actualización de aplicaciones con WinGet, dos archivos de registro y diagnóstico del DNIe. [Historial de cambios](../SCRIPT-CHANGELOG.md)
