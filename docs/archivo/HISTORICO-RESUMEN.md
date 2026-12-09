@@ -8,6 +8,7 @@ Vistazo rápido a hitos y cambios. **Detalles:** ver [HISTORICO.md](HISTORICO.md
 
 | Fecha          | Hito                                   | Estado                                               |
 | -------------- | -------------------------------------- | ---------------------------------------------------- |
+| **2026-12-09** | Descarga v0.3.1 con nombre versionado  | Enlace a `Win4Win-v0.3.1.zip`; decisión 18 actualizada |
 | **2026-12-09** | Planificación del sprint 04            | En curso: v0.3.1 y mejoras web                       |
 | **2026-12-04** | Win4Win v0.3.0 finalizada              | Scripts v0.3.0                                       |
 | **2026-12-02** | Plantilla y reorganización de sprints  | ✅ Sprints en `docs/sprints/` sin duplicados         |
@@ -15,7 +16,7 @@ Vistazo rápido a hitos y cambios. **Detalles:** ver [HISTORICO.md](HISTORICO.md
 | **2026-12-01** | Validación sprint 03 en VM Win11       | ✅ Confirmado por equipo                             |
 | **2026-11-25** | Mejoras de accesibilidad en web        | ✅ Contraste y ARIA mejorados                        |
 | **2026-11-25** | Skill Modern Web Guidance instalada    | ✅ Consulta obligatoria antes de cambios HTML/CSS/JS |
-| **2026-11-25** | ZIP fijo `Win4Win.zip`                 | ✅ Decisión 18: excepción permitida a binarios       |
+| **2026-11-25** | Decisión inicial de ZIP fijo           | Sustituida: ahora se distribuyen paquetes versionados |
 | **2026-11-17** | Web estática (retro terminal)          | ✅ `index.html`, `styles.css`, `app.js`              |
 | **2026-11-17** | Primera versión del script documentada | ✅ `v0.1.0` con `winget`                             |
 | **2026-11-16** | Flujo Git y commits documentados       | ✅ Decisión 9: Conventional Commits                  |

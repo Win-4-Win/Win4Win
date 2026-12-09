@@ -5,7 +5,7 @@ Versiones de la más reciente a la más antigua. La guía de la versión actual 
 ## v0.3.1 — 2026-12-09
 
 - Desactiva automáticamente las entradas de inicio reconocidas de las aplicaciones del catálogo en el Registro del usuario actual. Guarda un respaldo por cada entrada modificada.
-- La distribución incluye los scripts v0.3.1 bajo el enlace estable [Win4Win.zip](../scripts/download/Win4Win.zip). La gestión de arranque está pendiente de validación en una VM.
+- La distribución incluye los scripts v0.3.1 en el paquete versionado [Win4Win-v0.3.1.zip](../scripts/download/Win4Win-v0.3.1.zip). La gestión de arranque está pendiente de validación en una VM.
 
 ## v0.3.0 — Finalizada
 

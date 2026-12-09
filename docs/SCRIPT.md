@@ -2,7 +2,7 @@
 
 **Versión finalizada en el repositorio: v0.3.1.** Instala o actualiza las
 aplicaciones del catálogo y aplica la configuración de navegadores y del
-entorno. El [paquete v0.3.1](../scripts/download/Win4Win.zip) está disponible en el repositorio.
+entorno. El [paquete v0.3.1](../scripts/download/Win4Win-v0.3.1.zip) está disponible en el repositorio.
 Consulta el [historial de cambios](SCRIPT-CHANGELOG.md).
 
 ## Gestión del arranque

@@ -19,7 +19,7 @@ Estado vigente de las decisiones; la justificación y los cambios se registran e
 | 15  | Versionado y alcance     | SemVer en `0.x`; hoja de ruta y estado en [SCRIPT-HOJA-RUTA.md](SCRIPT-HOJA-RUTA.md).                                                                              |
 | 16  | Archivos de scripts      | Versionar código `.ps1` y `.bat`; excluir datos personales y binarios auxiliares.                                                                                  |
 | 17  | Entorno de pruebas       | Oracle VirtualBox.                                                                                                                                                 |
-| 18  | Paquete de descarga      | Un ZIP estable en `scripts/download/Win4Win.zip`; solo scripts distribuibles y README, sin datos personales ni binarios auxiliares. Ver [SCRIPT.md](../SCRIPT.md). |
+| 18  | Paquete de descarga      | Un ZIP por versión en `scripts/download/Win4Win-vX.Y.Z.zip`; solo scripts distribuibles y README, sin datos personales ni binarios auxiliares. Ver [SCRIPT.md](../SCRIPT.md). |
 | 19  | Guía web para agentes    | Seguir Modern Web Guidance antes de cambios no triviales del navegador; ver las reglas de agentes.                                                                 |
 | 20  | Entregas de la fase 2    | v0.3.0 para actualizaciones del catálogo                                                                                                                           |
 

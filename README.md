@@ -30,7 +30,7 @@ Una **web + scripts automatizados** que instalan y configuran un Windows 11 limp
 
 ## 🚀 Usar el instalador
 
-Descarga el ZIP desde la web o desde [`scripts/download/Win4Win.zip`](scripts/download/Win4Win.zip) y sigue las instrucciones de `LEEME.txt`.
+Descarga el ZIP desde la web o desde [`scripts/download/Win4Win-v0.3.1.zip`](scripts/download/Win4Win-v0.3.1.zip) y sigue las instrucciones de `LEEME.txt`.
 
 ⚠️ **Requiere permisos de administrador en Windows 11.**
 
