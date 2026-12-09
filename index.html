@@ -63,31 +63,35 @@
                     </div>
                     <div class="terminal-body">
                         <div class="terminal-content">
-                            <p><strong>Win4Win v0.1.1</strong> — Script de instalación y configuración.</p>
-                            <p>Instala los programas del catálogo con <code>winget</code>, configura navegadores y personaliza el entorno de escritorio.</p>
-
+                            <p><strong>Win4Win v0.3.1</strong> — Instalador para Windows.</p>
+                            <p>Instala o actualiza los programas del catálogo y configura los navegadores. También desactiva del inicio de Windows las entradas reconocidas de esos programas, sin desinstalarlos.</p>
                             <h3>Instrucciones de uso</h3>
                             <ol>
                                 <li>Descarga <code>Win4Win-v0.3.1.zip</code> desde el botón de descargas.</li>
-                                <li>Extrae el ZIP en una carpeta local.</li>
-                                <li>Consulta el <code>README.md</code> incluido para ver las instrucciones y opciones de ejecución.</li>
-                                <li>Para iniciar la instalación, ejecuta <code>exec-main-v0.1.1.bat</code> y acepta la solicitud de permisos de administrador.</li>
+                                <li>Extrae el ZIP completo en una carpeta local y ejecuta <code>Win4Win.bat</code>.</li>
+                                <li>Acepta la solicitud de permisos de administrador y pulsa <strong>Iniciar instalación</strong>.</li>
+                                <li>Espera el resultado final. Si aparecen avisos o errores, abre los registros; reinicia Windows si se solicita y vuelve a abrir los navegadores para aplicar su configuración.</li>
                             </ol>
 
                             <h3>Programas incluidos</h3>
                             <ul>
-                                <li>Navegadores: Firefox, Chrome, Brave</li>
-                                <li>Multimedia: VLC, K-Lite Codec Pack, aTube Catcher</li>
+                                <li>Navegadores:
+                                    <ul>
+                                        <li>Firefox: Google como página de inicio y de apertura; instala Video DownloadHelper.</li>
+                                        <li>Chrome: Google como página de inicio y de apertura; instala uBlock Origin Lite.</li>
+                                        <li>Brave: Google como página de inicio y de apertura.</li>
+                                    </ul>
+                                </li>
+                                <li>Multimedia: K-Lite Codec Pack, VLC, aTube Catcher</li>
                                 <li>Utilidades: WinRAR, Adobe Acrobat Reader, PDFgear</li>
-                                <li>Seguridad: AutoFirma</li>
+                                <li>Firma electrónica y DNIe: AutoFirma, software para el DNI electrónico</li>
                             </ul>
 
                             <h3>Requisitos</h3>
                             <ul>
-                                <li>Windows 11</li>
-                                <li><code>winget</code> instalado (incluido por defecto en Windows 11)</li>
-                                <li>Privilegios de administrador</li>
-                                <li>Conexión a internet</li>
+                                <li>Windows 10 u 11 de 64 bits y Windows PowerShell 5.1</li>
+                                <li>App Installer con <code>winget</code> y conexión a Internet</li>
+                                <li>Permisos de administrador en la sesión del usuario</li>
                             </ul>
 
                             <h3>Descargas</h3>
