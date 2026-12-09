@@ -59,7 +59,7 @@ Vistazo rápido a hitos y cambios. **Detalles:** ver [HISTORICO.md](HISTORICO.md
 | --------- | ------------------------------------- | ----------------------------------------------------------------- | ----------------- |
 | **v0.1**  | Web + instalador básico               | Web estática, ZIP `v0.1.1`                                        | ✅ Sprint 02-03   |
 | **v0.2**  | Interfaz gráfica                      | GUI, registros y DNIe al final                                    | ZIP web v0.2.1    |
-| **v0.3**  | Automatización                        | v0.3.0 actualizaciones, v0.3.1 arranque y v0.3.2 limpieza y disco | v0.3.0 finalizada |
+| **v0.3**  | Automatización                        | v0.3.0 actualizaciones, v0.3.1 arranque y v0.3.2 limpieza y disco | v0.3.1 disponible |
 | **v0.4+** | Windows desatendido + personalización | ISO, Rufus, selección web                                         | 📋 Futuro         |
 
 ---
