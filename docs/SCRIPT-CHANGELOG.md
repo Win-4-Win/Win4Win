@@ -2,10 +2,11 @@
 
 Versiones de la más reciente a la más antigua. La guía de la versión actual está en [SCRIPT.md](SCRIPT.md).
 
-## v0.3.1 — 2026-12-09
+## v0.3.1 — Finalizada en el repositorio (2026-12-11)
 
 - Desactiva automáticamente las entradas de inicio reconocidas de las aplicaciones del catálogo en el Registro del usuario actual. Guarda un respaldo por cada entrada modificada.
-- La distribución incluye los scripts v0.3.1 en el paquete versionado [Win4Win-v0.3.1.zip](../scripts/download/Win4Win-v0.3.1.zip). La gestión de arranque está pendiente de validación en una VM.
+- Reconoce además las entradas específicas de BraveUpdateCore y PDF Monitor en el Registro del equipo.
+- La distribución incluye los scripts v0.3.1 en el [paquete versionado](../scripts/download/Win4Win-v0.3.1.zip).
 
 ## v0.3.0 — Finalizada
 

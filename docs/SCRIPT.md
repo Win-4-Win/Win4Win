@@ -5,19 +5,9 @@ aplicaciones del catálogo y aplica la configuración de navegadores y del
 entorno. El [paquete v0.3.1](../scripts/download/Win4Win-v0.3.1.zip) está disponible en el repositorio.
 Consulta el [historial de cambios](SCRIPT-CHANGELOG.md).
 
-## Gestión del arranque
-
-El instalador aplica un paso automático
-para el arranque del usuario actual. Busca en `Run` de `HKCU` ejecutables
-de las aplicaciones que instala Win4Win, mediante rutas conocidas. El paso
-conserva los controladores y las entradas que no puede identificar. Guarda un archivo
-`.reg` por entrada desactivada en `respaldo_arranque`, dentro de los registros.
-Para restaurarla, revisa el archivo y aplícalo desde la misma cuenta si la
-aplicación aún no ha vuelto a crear la entrada. La selección y el respaldo se comprobaron con un Registro simulado. Falta validar en una VM.
-
 ## Requisitos
 
-- Windows 10 u 11 de 64 bits y Windows PowerShell 5.1.
+- Windows 11 de 64 bits y Windows PowerShell 5.1.
 - Conexión a Internet y App Installer con WinGet para instalar los paquetes del catálogo.
 - Permisos de administrador en la sesión del usuario que va a recibir la configuración.
 
