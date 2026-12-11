@@ -35,6 +35,52 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.getElementById('main-nav');
 const faqToggles = document.querySelectorAll('.faq-toggle');
 const teamCards = document.querySelectorAll('.team-card');
+const terminalWindow = document.querySelector('.terminal-window');
+
+/* ---------- Controles de la ventana del script ---------- */
+
+if (terminalWindow) {
+    const terminalBody = terminalWindow.querySelector('.terminal-body');
+    const minimizeButton = terminalWindow.querySelector('[aria-controls="terminal-body"]');
+    const maximizeButton = terminalWindow.querySelector('[aria-pressed]');
+    const closeButton = terminalWindow.querySelector('.terminal-control-close');
+
+    function setTerminalExpanded(isExpanded) {
+        terminalBody.hidden = !isExpanded;
+        minimizeButton.setAttribute('aria-expanded', String(isExpanded));
+    }
+
+    minimizeButton.addEventListener('click', () => {
+        const isExpanded = minimizeButton.getAttribute('aria-expanded') === 'true';
+        setTerminalExpanded(!isExpanded);
+    });
+
+    maximizeButton.addEventListener('click', () => {
+        const isMaximized = maximizeButton.getAttribute('aria-pressed') === 'true';
+        terminalWindow.classList.toggle('is-maximized', !isMaximized);
+        maximizeButton.setAttribute('aria-pressed', String(!isMaximized));
+    });
+
+    function clearCloseAnimation(event) {
+        if (event.target === terminalWindow && event.animationName === 'terminal-close-flash') {
+            terminalWindow.classList.remove('is-closing');
+        }
+    }
+
+    closeButton.addEventListener('click', () => {
+        if (
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            terminalWindow.classList.contains('is-closing')
+        ) {
+            return;
+        }
+
+        terminalWindow.classList.add('is-closing');
+    });
+
+    terminalWindow.addEventListener('animationend', clearCloseAnimation);
+    terminalWindow.addEventListener('animationcancel', clearCloseAnimation);
+}
 
 /* ---------- Menú hamburguesa ---------- */
 

@@ -71,27 +71,55 @@
       <section id="script" class="section script-section">
         <div class="container">
           <div class="terminal-window">
-            <div class="terminal-header" role="presentation">
+            <div class="terminal-header">
               <span class="terminal-title">Win4Win</span>
-              <div class="terminal-controls" aria-hidden="true">
-                <span class="terminal-control">
-                  <svg viewBox="0 0 12 12" focusable="false">
+              <div class="terminal-controls">
+                <button
+                  class="terminal-control"
+                  type="button"
+                  aria-label="Minimizar o restaurar ventana"
+                  aria-expanded="true"
+                  aria-controls="terminal-body"
+                >
+                  <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
                     <path d="M2 6h8" />
                   </svg>
-                </span>
-                <span class="terminal-control">
-                  <svg viewBox="0 0 12 12" focusable="false">
+                </button>
+                <button
+                  class="terminal-control"
+                  type="button"
+                  aria-label="Maximizar o restaurar ventana"
+                  aria-pressed="false"
+                >
+                  <svg
+                    class="terminal-control-maximize-icon"
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
                     <rect x="2.5" y="2.5" width="7" height="7" />
                   </svg>
-                </span>
-                <span class="terminal-control">
-                  <svg viewBox="0 0 12 12" focusable="false">
+                  <svg
+                    class="terminal-control-restore-icon"
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M4 3h6v6M8 5H2v6h6z" />
+                  </svg>
+                </button>
+                <button
+                  class="terminal-control terminal-control-close"
+                  type="button"
+                  aria-label="Simular cierre de ventana sin ocultarla"
+                >
+                  <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
                     <path d="m3 3 6 6M9 3 3 9" />
                   </svg>
-                </span>
+                </button>
               </div>
             </div>
-            <div class="terminal-body">
+            <div id="terminal-body" class="terminal-body">
               <div class="terminal-content">
                 <p>
                   <strong>Win4Win v0.3.1</strong> — Instalador para Windows.
