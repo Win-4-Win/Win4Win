@@ -306,7 +306,16 @@ function Restaurar-Configuracion {
  }
 }
 function Gestionar-Arranque {
- $ruta = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+ $rutas = @(
+  'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+  'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'
+  'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run'
+ )
+ $componentes = @(
+  'BraveSoftware\Update\BraveUpdate.exe'
+  'PDFgear\PDFMonitor.exe'
+  'Programs\PDFgear\PDFMonitor.exe'
+ )
  $rutasRelativas = @(
   'Mozilla Firefox\firefox.exe'
   'Google\Chrome\Application\chrome.exe'
@@ -327,50 +336,70 @@ function Gestionar-Arranque {
   foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
    if (-not $base) { continue }
    foreach ($relativa in $rutasRelativas) { Join-Path $base $relativa }
+   foreach ($relativa in $componentes) { Join-Path $base $relativa }
   }
   if ($env:LOCALAPPDATA) {
    Join-Path $env:LOCALAPPDATA 'Programs\PDFgear\PDFgear.exe'
    Join-Path $env:LOCALAPPDATA 'Programs\PDFgear\PDFLauncher.exe'
   }
  )
- $cambios = 0
- try {
-  if (-not (Test-Path -LiteralPath $ruta -ErrorAction Stop)) {
-   Registrar 'Arranque' 'OMITIDO' 'El usuario no tiene entradas en Run.'
-   return
+ $rutasComponentes = @(
+  foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
+   if (-not $base) { continue }
+   foreach ($relativa in $componentes) { Join-Path $base $relativa }
   }
-  $clave = Get-Item -LiteralPath $ruta
-  $nombres = $clave.GetValueNames()
- } catch {
-  Registrar 'Arranque' 'FALLO' "No se pudo leer Run: $_"
-  return
- }
- foreach ($nombre in $nombres) {
-  if (-not $nombre -or $nombre -match '[\r\n\x00]') { continue }
+ )
+ $directoriosBrave = @(
+  foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
+   if ($base) { [regex]::Escape((Join-Path $base 'BraveSoftware\Update')) }
+  }
+ )
+ $patronBraveCore = '^(?:{0})\\(?:\d+(?:\.\d+){{1,3}}\\)?BraveUpdateCore\.exe$' -f ($directoriosBrave -join '|')
+ $cambios = 0
+ foreach ($ruta in $rutas) {
+  $arranqueGlobal = $ruta.StartsWith('HKLM:')
   try {
-   if ($clave.GetValueKind($nombre) -ne [Microsoft.Win32.RegistryValueKind]::String) { continue }
-   $valor = $clave.GetValue($nombre)
-   if ($valor -match '[\r\n\x00]' -or $valor -notmatch '^\s*(?:"([^"]+)"|([^\s"]+))(?=\s|$)') { continue }
-   $exe = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
-   if ($exe -notin $esperadas) { continue }
-
-   $carpeta = Join-Path $script:LogDir 'respaldo_arranque'
-   New-Item -Path $carpeta -ItemType Directory -Force | Out-Null
-   $archivo = Join-Path $carpeta ('entrada_{0}.reg' -f [guid]::NewGuid().ToString('N'))
-   $nombreReg = $nombre.Replace('\','\\').Replace('"','\"')
-   $valorReg = $valor.Replace('\','\\').Replace('"','\"')
-   $contenido = @('Windows Registry Editor Version 5.00', '', '[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run]', ('"{0}"="{1}"' -f $nombreReg,$valorReg), '')
-   New-Item -Path $archivo -ItemType File -ErrorAction Stop | Out-Null
-   Set-Content -LiteralPath $archivo -Value $contenido -Encoding Unicode
-   if ($clave.GetValue($nombre) -cne $valor) {
-    Registrar "Arranque: $nombre" 'AVISO' 'La entrada cambió durante la comprobación y se conservó.'
-    continue
-   }
-   Remove-ItemProperty -LiteralPath $ruta -Name $nombre -ErrorAction Stop
-   $cambios++
-   Registrar "Arranque: $nombre" 'OK' "Inicio automático desactivado. Respaldo: $archivo"
+   if (-not (Test-Path -LiteralPath $ruta -ErrorAction Stop)) { continue }
+   $clave = Get-Item -LiteralPath $ruta
+   $nombres = $clave.GetValueNames()
   } catch {
-   Registrar "Arranque: $nombre" 'FALLO' "$_"
+   Registrar 'Arranque' 'FALLO' "No se pudo leer ${ruta}: $_"
+   continue
+  }
+  foreach ($nombre in $nombres) {
+   if (-not $nombre -or $nombre -match '[\r\n\x00]') { continue }
+   try {
+    if ($clave.GetValueKind($nombre) -ne [Microsoft.Win32.RegistryValueKind]::String) { continue }
+    $valor = $clave.GetValue($nombre)
+    if ($valor -match '[\r\n\x00]' -or $valor -notmatch '^\s*(?:"([^"]+)"|([^\s"]+))(?=\s|$)') { continue }
+    $exe = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
+    $esBraveCore = $directoriosBrave.Count -gt 0 -and $exe -match $patronBraveCore
+    if ($arranqueGlobal) {
+     $esEntradaBrave = $nombre -in @('BraveUpdateCore', 'BraveSoftware Update') -and
+      ($esBraveCore -or ($exe -in $rutasComponentes -and [IO.Path]::GetFileName($exe) -eq 'BraveUpdate.exe'))
+     $esEntradaPDF = $nombre -match '^PDF\s*Monitor$' -and $exe -in $rutasComponentes -and
+      [IO.Path]::GetFileName($exe) -eq 'PDFMonitor.exe'
+     if (-not ($esEntradaBrave -or $esEntradaPDF)) { continue }
+    } elseif ($exe -notin $esperadas -and -not $esBraveCore) { continue }
+
+    $carpeta = Join-Path $script:LogDir 'respaldo_arranque'
+    New-Item -Path $carpeta -ItemType Directory -Force | Out-Null
+    $archivo = Join-Path $carpeta ('entrada_{0}.reg' -f [guid]::NewGuid().ToString('N'))
+    $nombreReg = $nombre.Replace('\','\\').Replace('"','\"')
+    $valorReg = $valor.Replace('\','\\').Replace('"','\"')
+    $contenido = @('Windows Registry Editor Version 5.00', '', "[$($clave.Name)]", ('"{0}"="{1}"' -f $nombreReg,$valorReg), '')
+    New-Item -Path $archivo -ItemType File -ErrorAction Stop | Out-Null
+    Set-Content -LiteralPath $archivo -Value $contenido -Encoding Unicode
+    if ($clave.GetValue($nombre) -cne $valor) {
+     Registrar "Arranque: $nombre" 'AVISO' 'La entrada cambió durante la comprobación y se conservó.'
+     continue
+    }
+    Remove-ItemProperty -LiteralPath $ruta -Name $nombre -ErrorAction Stop
+    $cambios++
+    Registrar "Arranque: $nombre" 'OK' "Inicio automático desactivado. Respaldo: $archivo"
+   } catch {
+    Registrar "Arranque: $nombre" 'FALLO' "$_"
+   }
   }
  }
  if ($cambios -eq 0) { Registrar 'Arranque' 'OMITIDO' 'No se desactivó ninguna entrada.' }

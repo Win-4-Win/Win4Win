@@ -2,20 +2,20 @@
 
 ## Versión actual
 
-| Versión    | Estado        | Detalles                                                                                                                                               |
-| ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **v0.3.1** | Disponible | Gestión automática del arranque del catálogo. [Guía](../SCRIPT.md) |
+| Versión    | Estado                       | Detalles                                                                                     |
+| ---------- | ---------------------------- | -------------------------------------------------------------------------------------------- |
+| **v0.3.1** | Finalizada en el repositorio | Gestión automática del inicio de aplicaciones reconocidas del catálogo. [Guía](../SCRIPT.md) |
 
 ---
 
 ## Hoja de ruta propuesta (próximas versiones)
 
-| Versión    | Contenido                                                                                                                                                                                                                               | Fase |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| **v0.3.2** | Limpieza mediante el Liberador de espacio en disco de Windows y optimización del disco. | 2 |
-| **v0.4.0** | Instalación de Windows 11 desatendida (USB/ISO).                                                                                                                                                                                        | 2    |
-| **v0.5.0** | La web permite elegir programas/ajustes (catálogo en JSON).                                                                                                                                                                             | 3    |
-| **v1.0.0** | Estable y desplegada.                                                                                                                                                                                                                   | —    |
+| Versión    | Contenido                                                                               | Fase |
+| ---------- | --------------------------------------------------------------------------------------- | ---- |
+| **v0.3.2** | Limpieza mediante el Liberador de espacio en disco de Windows y optimización del disco. | 2    |
+| **v0.4.0** | Instalación de Windows 11 desatendida (USB/ISO).                                        | 2    |
+| **v0.5.0** | La web permite elegir programas/ajustes (catálogo en JSON).                             | 3    |
+| **v1.0.0** | Estable y desplegada.                                                                   | —    |
 
 Orden y contenido sujetos a cambios en la planificación de cada sprint.
 

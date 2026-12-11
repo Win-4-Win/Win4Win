@@ -2,7 +2,20 @@
 
 Bitácora de hitos y decisiones. Entradas nuevas arriba.
 
-## 2026-12-09 — Descarga de v0.3.1 con nombre versionado
+## 2026-12-11 — Cierre de Win4Win v0.3.1 en el repositorio
+
+- Se marca la v0.3.1 como finalizada en el repositorio. Desactiva el inicio automático de entradas reconocidas de las aplicaciones del catálogo; no desinstala programas.
+- Los scripts están disponibles en el [paquete v0.3.1](../../scripts/download/Win4Win-v0.3.1.zip). La selección y el respaldo se comprobaron con un Registro simulado; la validación en una VM sigue pendiente. [Guía](../SCRIPT.md) · [Changelog](../SCRIPT-CHANGELOG.md)
+
+## 2026-12-09 — Detección del ejecutable versionado de Brave
+
+- La v0.3.1 reconoce `BraveUpdateCore.exe` en la carpeta de actualización de Brave, incluidas sus subcarpetas de versión. Se comprueba el filtro con un Registro simulado y se actualiza el ZIP.
+
+## 2026-12-09 — Ajuste de arranque de Brave y PDFgear
+
+- La v0.3.1 reconoce BraveUpdateCore y PDF Monitor en las entradas de inicio del usuario y del equipo. Se verifica el respaldo de la clave original con un Registro simulado y se reconstruye el ZIP de distribución.
+
+## 2026-12-09 — Win4Win v0.3.1 en distribución
 
 - El enlace de `index.html` y la documentación actual apuntan a `scripts/download/Win4Win-v0.3.1.zip`. Se elimina el alias `Win4Win.zip` y no se mantiene un nombre estable sin versión.
 - Se actualiza la decisión 18 para usar un ZIP por versión (`Win4Win-vX.Y.Z.zip`), conservando la excepción para distribuir los scripts y su README. [Decisiones](DECISIONES.md)
