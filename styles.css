@@ -287,6 +287,8 @@ body {
 
 .btn-download {
     border-color: var(--color-green-dark);
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-lg);
 }
 
 .btn-download:hover,
@@ -339,24 +341,38 @@ body {
 .terminal-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--spacing-sm);
-    padding: var(--spacing-sm) var(--spacing-md);
+    padding: 0 var(--spacing-md);
     background: var(--color-bg-tertiary);
     border-bottom: 1px solid var(--color-green-dark);
 }
 
-.terminal-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+.terminal-controls {
+    display: flex;
+    align-self: stretch;
+    margin-inline-end: calc(var(--spacing-md) * -1);
 }
 
-.terminal-red { background: var(--color-red); }
-.terminal-yellow { background: var(--color-yellow); }
-.terminal-green { background: var(--color-green-dark); }
+.terminal-control {
+    display: grid;
+    width: 2.5rem;
+    min-height: 2.5rem;
+    place-items: center;
+    color: var(--color-text-muted);
+}
+
+.terminal-control svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
 .terminal-title {
-    margin-left: var(--spacing-md);
     font-size: var(--font-size-sm);
     color: var(--color-text-muted);
 }
@@ -387,6 +403,15 @@ body {
 
 .terminal-content li {
     margin-bottom: var(--spacing-sm);
+}
+
+.terminal-content a {
+    color: var(--color-green);
+}
+
+.section,
+#download-button {
+    scroll-margin-block-start: calc(var(--spacing-3xl) + var(--spacing-xl));
 }
 
 .terminal-content code {
@@ -421,6 +446,7 @@ body {
 .warning-box {
     margin-top: var(--spacing-xl);
     padding: var(--spacing-md);
+    text-align: center;
     border: 1px solid var(--color-yellow);
     border-radius: var(--border-radius);
     background: rgba(255, 204, 0, 0.05);
