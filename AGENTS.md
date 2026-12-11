@@ -31,5 +31,5 @@ Reglas esenciales para agentes y colaboradores. Proyecto final de DAW: **Win4Win
 - Preguntar antes de asumir requisitos ambiguos o decisiones de diseño. Explicar propuestas con claridad y nivel adecuado para un equipo de FP; no interrumpir cuando la petición sea clara.
 - Usar las skills del proyecto en `.github/skills/` cuando apliquen. Para cambios no triviales de HTML, CSS o JavaScript del navegador, seguir [Modern Web Guidance](.agents/skills/modern-web-guidance/SKILL.md) y las [instrucciones front-end](.github/instructions/frontend.instructions.md).
 - Los scripts pueden requerir privilegios de administrador: deben ser revisables, idempotentes, registrar logs, no contener secretos y descargar software de fuentes oficiales (preferir `winget`), verificando integridad cuando sea posible. No ejecutarlos en equipos que no se controlan.
-- No subir datos personales ni binarios de programas. Excepción acordada: `scripts/download/Win4Win.zip`, con los scripts distribuibles y su README, sin datos personales ni binarios auxiliares.
+- No subir datos personales ni binarios de programas. Excepción acordada: los ZIP versionados `scripts/download/Win4Win-vX.Y.Z.zip`, con los scripts distribuibles y su README, sin datos personales ni binarios auxiliares.
 - No incluir activadores ni cracks. Respetar licencias legítimas, gratuitas u open source.

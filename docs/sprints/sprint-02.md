@@ -21,7 +21,7 @@ Crear la web de presentación estática y distribuir un instalador inicial (v0.1
 
 - **Estado:** completado
 - **Resultado:** página estática con presentación, catálogo, equipo, FAQ y enlace de descarga
-- **Evidencia:** `index.html`, `styles.css`, `app.js` en raíz; ZIP enlazado en [scripts/download/Win4Win.zip](../../scripts/download/Win4Win.zip)
+- **Evidencia:** `index.html`, `styles.css`, `app.js` en raíz; el [paquete versionado disponible actualmente](../../scripts/download/Win4Win-v0.3.1.zip) no corresponde al ZIP histórico de este sprint.
 
 ### Historia 2: Añadir navegación e interacción adaptables
 
@@ -37,7 +37,7 @@ Crear la web de presentación estática y distribuir un instalador inicial (v0.1
 
 - **Estado:** completado
 - **Resultado:** ZIP con `README.md`, `exec-main-v0.1.1.bat` y `exec-main-v0.1.1.ps1`
-- **Evidencia:** [scripts/download/Win4Win.zip](../../scripts/download/Win4Win.zip)
+- **Evidencia:** el ZIP de esta entrega contenía `README.md`, `exec-main-v0.1.1.bat` y `exec-main-v0.1.1.ps1`; su nombre histórico era `Win4Win.zip`. El [paquete versionado disponible actualmente](../../scripts/download/Win4Win-v0.3.1.zip) corresponde a la v0.3.1.
 
 ### Historia 4: Adaptar el instalador a la primera entrega
 
